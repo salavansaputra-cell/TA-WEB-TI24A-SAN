@@ -9,6 +9,10 @@ export default function AdminCinemasPage() {
       <p className="text-sm text-neutral-400">
         Halaman pengelolaan data bioskop.
       </p>
+      <div className="rounded-xl border border-neutral-800 bg-[#151515] p-5 text-sm text-neutral-400">
+        Area halaman ini disiapkan. Hubungkan ke API
+        setelah endpoint backend tersedia.
+      </div>
     </section>
   );
 }
