@@ -6,6 +6,9 @@ export default function AdminCinemasPage() {
       <h2 className="text-2xl font-bold text-white">
         Kelola Bioskop
       </h2>
+      <p className="text-sm text-neutral-400">
+        Halaman pengelolaan data bioskop.
+      </p>
     </section>
   );
 }
