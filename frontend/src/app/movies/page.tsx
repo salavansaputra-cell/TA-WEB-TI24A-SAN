@@ -42,6 +42,14 @@ export default function MoviesPage() {
     };
   }, []);
 
+  if (loading) {
+    return (
+      <main className="min-h-screen bg-black p-8 text-white">
+        Memuat katalog film...
+      </main>
+    );
+  }
+
   return (
     <main>
       <h1>Katalog Film</h1>
