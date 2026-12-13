@@ -13,6 +13,10 @@ export default function MoviesPage() {
     try {
       setLoading(true);
       setError("");
+
+      const result = await getPopularMovies(1);
+
+      setMovies(result);
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Terjadi kesalahan."
