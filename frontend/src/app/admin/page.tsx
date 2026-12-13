@@ -1,4 +1,6 @@
 
+import Link from "next/link";
+
 const summary = [
   {
     label: "Total Film",
@@ -26,9 +28,19 @@ const summary = [
   },
 ];
 
+const quickMenus = [
+  { label: "Kelola Film", href: "/admin/movies", icon: "▣" },
+  { label: "Kelola Bioskop", href: "/admin/cinemas", icon: "▤" },
+  { label: "Kelola Studio", href: "/admin/studios", icon: "▥" },
+  { label: "Kelola Kursi", href: "/admin/seats", icon: "▧" },
+  { label: "Jadwal Tayang", href: "/admin/showtimes", icon: "◷" },
+  { label: "Pemesanan", href: "/admin/bookings", icon: "▱" },
+  { label: "Pengguna", href: "/admin/users", icon: "♙" },
+];
+
 export default function AdminDashboardPage() {
   return (
-    <section className="space-y-6">
+    <section className="space-y-8">
       <div>
         <p className="text-sm font-semibold tracking-wider text-[#d4af37]">
           OVERVIEW
@@ -47,13 +59,10 @@ export default function AdminDashboardPage() {
         {summary.map((item) => (
           <article
             key={item.label}
-            className="rounded-xl border border-neutral-800 border-t-2 border-t-[#8b6b22] bg-[#151515] p-5 transition duration-300 hover:bg-[#1b1b1b]"
+            className="rounded-xl border border-neutral-800 border-t-2 border-t-[#8b6b22] bg-[#151515] p-5 transition hover:bg-[#1b1b1b]"
           >
             <div className="flex items-center justify-between">
-              <p className="text-sm text-neutral-400">
-                {item.label}
-              </p>
-
+              <p className="text-sm text-neutral-400">{item.label}</p>
               <span className={`text-2xl ${item.color}`}>
                 {item.icon}
               </span>
@@ -68,6 +77,38 @@ export default function AdminDashboardPage() {
             </p>
           </article>
         ))}
+      </div>
+
+      <div className="space-y-4">
+        <div>
+          <h3 className="text-lg font-semibold text-white">
+            Akses Cepat
+          </h3>
+
+          <p className="mt-1 text-sm text-neutral-500">
+            Pilih menu untuk membuka halaman pengelolaan.
+          </p>
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {quickMenus.map((menu) => (
+            <Link
+              key={menu.href}
+              href={menu.href}
+              className="flex items-center gap-3 rounded-xl border border-neutral-800 bg-[#151515] p-4 transition hover:border-[#8b6b22] hover:bg-[#1b1b1b]"
+            >
+              <span className="text-xl text-[#d4af37]">
+                {menu.icon}
+              </span>
+
+              <span className="text-sm font-medium text-neutral-200">
+                {menu.label}
+              </span>
+
+              <span className="ml-auto text-neutral-500">→</span>
+            </Link>
+          ))}
+        </div>
       </div>
     </section>
   );
