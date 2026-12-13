@@ -9,20 +9,32 @@ export default function MoviesPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  async function loadMovies() {
-    try {
-      setLoading(true);
-      setError("");
+  useEffect(() => {
+    let active = true;
 
-      const result = await getPopularMovies(1);
+    async function loadMovies() {
+      try {
+        setLoading(true);
+        setError("");
 
-      setMovies(result);
-    } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Terjadi kesalahan."
-      );
+        const result = await getPopularMovies(1);
+
+        if (active) {
+          setMovies(result);
+        }
+      } catch (err) {
+        if (active) {
+          setError(
+            err instanceof Error ? err.message : "Terjadi kesalahan."
+          );
+        }
+      }
     }
-  }
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <main>
