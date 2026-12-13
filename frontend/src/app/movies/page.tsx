@@ -10,7 +10,11 @@ export default function MoviesPage() {
 
   useEffect(() => {
     async function loadMovies() {
-      console.log("Memuat data film.");
+      try {
+        console.log("Memuat data film.");
+      } catch (err) {
+        console.error(err);
+      }
     }
 
     loadMovies();
