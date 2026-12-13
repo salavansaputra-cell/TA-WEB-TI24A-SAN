@@ -21,6 +21,10 @@ export default async function MovieDetailPage({
         <p className="mt-3 text-neutral-400">
           ID film: {id}
         </p>
+
+        {/* TODO:
+            Hubungkan ke endpoint detail yang sudah dikonfirmasi.
+        */}
       </section>
     </main>
   );
