@@ -6,6 +6,9 @@ export default function AdminSeatsPage() {
       <h2 className="text-2xl font-bold text-white">
         Kelola Kursi
       </h2>
+      <p className="text-sm text-neutral-400">
+        Halaman pengelolaan kursi berdasarkan studio.
+      </p>
     </section>
   );
 }
