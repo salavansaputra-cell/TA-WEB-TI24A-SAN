@@ -9,8 +9,10 @@ export default async function MovieDetailPage({
 
   return (
     <main className="min-h-screen bg-black px-5 py-10 text-white">
-      <h1>Detail Film</h1>
-      <p>ID film: {id}</p>
+      <section>
+        <h1>Detail Film</h1>
+        <p>ID film: {id}</p>
+      </section>
     </main>
   );
 }
