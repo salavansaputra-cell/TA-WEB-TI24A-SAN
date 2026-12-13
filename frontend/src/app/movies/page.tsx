@@ -10,7 +10,14 @@ export default function MoviesPage() {
   const [error, setError] = useState("");
 
   async function loadMovies() {
-    setLoading(true);
+    try {
+      setLoading(true);
+      setError("");
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Terjadi kesalahan."
+      );
+    }
   }
 
   return (
