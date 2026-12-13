@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+﻿import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import Joi from 'joi';
 
@@ -7,6 +7,7 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { HealthModule } from './modules/health/health.module.js';
+import { AuthModule } from './modules/auth/auth.module.js';
 
 @Module({
   imports: [
@@ -16,10 +17,8 @@ import { HealthModule } from './modules/health/health.module.js';
       cache: true,
       load: [databaseConfig],
       validationSchema: Joi.object({
-        // Application
         PORT: Joi.number().port().default(4000),
 
-        // PostgreSQL
         DB_HOST: Joi.string().default('localhost'),
         DB_PORT: Joi.number().port().default(5432),
         DB_USERNAME: Joi.string().default('postgres'),
@@ -27,7 +26,6 @@ import { HealthModule } from './modules/health/health.module.js';
         DB_DATABASE: Joi.string().default('sanflix_db'),
         DATABASE_URL: Joi.string().required(),
 
-        // JWT Authentication
         JWT_SECRET: Joi.string().min(32).required(),
         JWT_EXPIRES_IN: Joi.string().default('1d'),
       }),
@@ -35,6 +33,7 @@ import { HealthModule } from './modules/health/health.module.js';
 
     PrismaModule,
     HealthModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],
