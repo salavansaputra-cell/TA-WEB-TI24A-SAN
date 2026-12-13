@@ -1,9 +1,29 @@
 
 const summary = [
-  { label: "Total Film", value: "—" },
-  { label: "Bioskop", value: "—" },
-  { label: "Jadwal Tayang", value: "—" },
-  { label: "Pemesanan", value: "—" },
+  {
+    label: "Total Film",
+    value: "—",
+    icon: "▣",
+    color: "text-[#d4af37]",
+  },
+  {
+    label: "Bioskop",
+    value: "—",
+    icon: "▤",
+    color: "text-red-500",
+  },
+  {
+    label: "Jadwal Tayang",
+    value: "—",
+    icon: "◷",
+    color: "text-[#d4af37]",
+  },
+  {
+    label: "Pemesanan",
+    value: "—",
+    icon: "▱",
+    color: "text-red-500",
+  },
 ];
 
 export default function AdminDashboardPage() {
@@ -25,13 +45,19 @@ export default function AdminDashboardPage() {
         {summary.map((item) => (
           <article
             key={item.label}
-            className="rounded-xl border border-neutral-800 bg-[#151515] p-5"
+            className="rounded-xl border border-neutral-800 bg-[#151515] p-5 transition hover:border-[#8b6b22]"
           >
-            <p className="text-sm text-neutral-400">
-              {item.label}
-            </p>
+            <div className="flex items-center justify-between">
+              <p className="text-sm text-neutral-400">
+                {item.label}
+              </p>
 
-            <p className="mt-3 text-3xl font-bold text-[#e0bd58]">
+              <span className={`text-2xl ${item.color}`}>
+                {item.icon}
+              </span>
+            </div>
+
+            <p className="mt-4 text-3xl font-bold text-[#e0bd58]">
               {item.value}
             </p>
 
