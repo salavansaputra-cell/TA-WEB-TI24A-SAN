@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -12,10 +11,13 @@ export default function MoviesPage() {
   useEffect(() => {
     async function loadMovies() {
       try {
+        setLoading(true);
         const result = await getPopularMovies(1);
         setMovies(result);
       } catch (err) {
         console.error(err);
+      } finally {
+        setLoading(false);
       }
     }
 
