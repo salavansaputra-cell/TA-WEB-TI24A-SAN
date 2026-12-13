@@ -5,6 +5,8 @@ type MovieDetailPageProps = {
 export default async function MovieDetailPage({
   params,
 }: MovieDetailPageProps) {
+  const resolvedParams = await params;
+
   return (
     <main>
       <h1>Detail Film</h1>
