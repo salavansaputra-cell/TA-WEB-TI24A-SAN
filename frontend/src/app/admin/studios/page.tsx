@@ -6,6 +6,9 @@ export default function AdminStudiosPage() {
       <h2 className="text-2xl font-bold text-white">
         Kelola Studio
       </h2>
+      <p className="text-sm text-neutral-400">
+        Halaman pengelolaan studio berdasarkan bioskop.
+      </p>
     </section>
   );
 }
