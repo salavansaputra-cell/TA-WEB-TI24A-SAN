@@ -6,6 +6,9 @@ export default function AdminBookingsPage() {
       <h2 className="text-2xl font-bold text-white">
         Kelola Pemesanan
       </h2>
+      <p className="text-sm text-neutral-400">
+        Halaman pemantauan transaksi pemesanan tiket.
+      </p>
     </section>
   );
 }
