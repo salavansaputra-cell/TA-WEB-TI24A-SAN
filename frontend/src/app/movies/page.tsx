@@ -28,6 +28,10 @@ export default function MoviesPage() {
             err instanceof Error ? err.message : "Terjadi kesalahan."
           );
         }
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
       }
     }
 
