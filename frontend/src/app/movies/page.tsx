@@ -9,7 +9,11 @@ export default function MoviesPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    console.log("Memulai pemuatan katalog film.");
+    async function loadMovies() {
+      console.log("Memuat data film.");
+    }
+
+    loadMovies();
   }, []);
 
   return (
