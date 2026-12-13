@@ -7,6 +7,8 @@ import { appConfig } from './config/app.config.js';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
+  app.setGlobalPrefix('api');
+
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
@@ -18,7 +20,7 @@ async function bootstrap() {
   await app.listen(appConfig.port);
 
   console.log(
-    `${appConfig.name} berjalan di http://localhost:${appConfig.port}`,
+    `${appConfig.name} berjalan di http://localhost:${appConfig.port}/api`,
   );
 }
 
