@@ -14,3 +14,6 @@ coverage/
 
 # Generated Prisma
 backend/src/generated/
+
+# TypeScript build cache
+*.tsbuildinfo
