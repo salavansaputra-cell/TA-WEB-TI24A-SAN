@@ -1,15 +1,16 @@
 
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module.js';
+import { appConfig } from './config/app.config.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  const port = Number(process.env.PORT) || 4000;
+  await app.listen(appConfig.port);
 
-  await app.listen(port);
-
-  console.log(`SANFLIX Backend berjalan di http://localhost:${port}`);
+  console.log(
+    `${appConfig.name} berjalan di http://localhost:${appConfig.port}`,
+  );
 }
 
 await bootstrap();
