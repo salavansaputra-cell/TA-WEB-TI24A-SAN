@@ -15,8 +15,10 @@ export default function AdminLayout({
       <div className="flex min-w-0 flex-1 flex-col">
         <AdminHeader />
 
-        <main className="min-w-0 flex-1 overflow-x-hidden p-4 sm:p-6">
-          {children}
+        <main className="min-w-0 flex-1 overflow-x-hidden bg-[#0b0b0b] p-5 sm:p-6 md:p-8">
+          <div className="mx-auto w-full max-w-[1600px]">
+            {children}
+          </div>
         </main>
       </div>
     </div>
