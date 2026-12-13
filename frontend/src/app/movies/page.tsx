@@ -8,6 +8,10 @@ export default function MoviesPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  useEffect(() => {
+    console.log("Memulai pemuatan katalog film.");
+  }, []);
+
   return (
     <main>
       <h1>Katalog Film</h1>
