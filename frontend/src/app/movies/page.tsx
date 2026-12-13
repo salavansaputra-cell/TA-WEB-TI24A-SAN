@@ -64,6 +64,10 @@ export default function MoviesPage() {
   return (
     <main className="min-h-screen bg-black px-5 py-10 text-white">
       <section className="mx-auto max-w-7xl">
+        <p className="mb-2 text-sm font-semibold tracking-[0.25em] text-[#d4af37]">
+          SANFLIX
+        </p>
+
         <h1 className="mb-6 text-3xl font-bold">Katalog Film</h1>
       </section>
     </main>
