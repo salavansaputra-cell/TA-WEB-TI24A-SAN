@@ -8,4 +8,16 @@
  *
  * 🟢 You can import this file directly.
  */
+export type * from './models/User.js'
+export type * from './models/Genre.js'
+export type * from './models/Movie.js'
+export type * from './models/Cinema.js'
+export type * from './models/Studio.js'
+export type * from './models/Seat.js'
+export type * from './models/Showtime.js'
+export type * from './models/ShowtimeSeat.js'
+export type * from './models/Booking.js'
+export type * from './models/BookingSeat.js'
+export type * from './models/Payment.js'
+export type * from './models/ActivityLog.js'
 export type * from './commonInputTypes.js'
