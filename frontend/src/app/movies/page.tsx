@@ -31,6 +31,8 @@ export default function MoviesPage() {
       }
     }
 
+    loadMovies();
+
     return () => {
       active = false;
     };
