@@ -14,7 +14,7 @@ const menus = [
 
 export function AdminSidebar() {
   return (
-    <aside className="w-64 min-h-screen shrink-0 border-r border-white/10 bg-[#101010] p-5 text-white">
+    <aside className="flex min-h-screen w-64 shrink-0 flex-col border-r border-white/10 bg-[#101010] p-5 text-white">
       <Link href="/admin" className="mb-10 block">
         <h2 className="text-2xl font-black tracking-widest text-[#d4af37]">
           SANFLIX
@@ -31,7 +31,7 @@ export function AdminSidebar() {
         </p>
       </div>
 
-      <nav className="flex flex-col gap-2">
+      <nav className="flex flex-1 flex-col gap-2">
         {menus.map((menu) => (
           <Link
             key={menu.href}
@@ -46,6 +46,24 @@ export function AdminSidebar() {
           </Link>
         ))}
       </nav>
+
+      <div className="mt-8 border-t border-white/10 pt-5">
+        <div className="flex items-center gap-3 rounded-lg bg-[#181818] p-3">
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#d4af37] font-bold text-black">
+            A
+          </div>
+
+          <div>
+            <p className="text-sm font-semibold text-white">
+              Administrator
+            </p>
+
+            <p className="text-xs text-neutral-500">
+              SANFLIX Management
+            </p>
+          </div>
+        </div>
+      </div>
     </aside>
   );
 }
