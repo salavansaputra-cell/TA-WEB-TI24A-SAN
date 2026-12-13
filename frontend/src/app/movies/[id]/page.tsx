@@ -18,7 +18,9 @@ export default async function MovieDetailPage({
           Detail Film
         </h1>
 
-        <p>ID film: {id}</p>
+        <p className="mt-3">
+          ID film: {id}
+        </p>
       </section>
     </main>
   );
