@@ -1,3 +1,5 @@
+type MovieDetailPageProps = {};
+
 export default function MovieDetailPage() {
   return (
     <main>
