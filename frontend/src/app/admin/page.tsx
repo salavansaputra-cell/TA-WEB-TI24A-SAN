@@ -25,11 +25,7 @@ export default function AdminDashboardPage() {
         <p className="text-sm font-semibold tracking-wider text-[#d4af37]">
           OVERVIEW
         </p>
-
-        <h2 className="mt-1 text-2xl font-bold text-white">
-          Dashboard
-        </h2>
-
+        <h2 className="mt-1 text-2xl font-bold text-white">Dashboard</h2>
         <p className="mt-2 text-sm text-neutral-400">
           Ringkasan pengelolaan sistem pemesanan tiket SANFLIX.
         </p>
@@ -45,11 +41,9 @@ export default function AdminDashboardPage() {
               <p className="text-sm text-neutral-400">{item.label}</p>
               <span className={`text-2xl ${item.color}`}>{item.icon}</span>
             </div>
-
             <p className="mt-4 text-3xl font-bold text-[#e0bd58]">
               {item.value}
             </p>
-
             <p className="mt-2 text-xs text-neutral-600">
               Menunggu integrasi API
             </p>
@@ -82,27 +76,44 @@ export default function AdminDashboardPage() {
         </div>
       </div>
 
-      <div className="rounded-xl border border-neutral-800 bg-[#151515] p-5">
-        <p className="text-xs font-semibold tracking-widest text-[#d4af37]">
-          INFORMASI SISTEM
-        </p>
-
-        <h3 className="mt-2 text-lg font-semibold text-white">
-          SANFLIX Management System
-        </h3>
-
-        <p className="mt-2 text-sm leading-6 text-neutral-400">
-          Panel administrator digunakan untuk membantu pengelolaan
-          data film, bioskop, studio, kursi, jadwal tayang, pemesanan,
-          dan pengguna pada sistem SANFLIX.
-        </p>
-
-        <div className="mt-4 flex items-center gap-2 border-t border-neutral-800 pt-4">
-          <span className="h-2 w-2 rounded-full bg-yellow-500" />
-
-          <p className="text-xs text-neutral-500">
-            Integrasi backend menunggu kesepakatan API.
+      <div className="grid gap-4 lg:grid-cols-2">
+        <div className="rounded-xl border border-neutral-800 bg-[#151515] p-5">
+          <p className="text-xs font-semibold tracking-widest text-[#d4af37]">
+            INFORMASI SISTEM
           </p>
+          <h3 className="mt-2 text-lg font-semibold text-white">
+            SANFLIX Management System
+          </h3>
+          <p className="mt-2 text-sm leading-6 text-neutral-400">
+            Panel administrator digunakan untuk membantu pengelolaan
+            data film, bioskop, studio, kursi, jadwal tayang,
+            pemesanan, dan pengguna pada sistem SANFLIX.
+          </p>
+          <div className="mt-4 flex items-center gap-2 border-t border-neutral-800 pt-4">
+            <span className="h-2 w-2 rounded-full bg-yellow-500" />
+            <p className="text-xs text-neutral-500">
+              Integrasi backend menunggu kesepakatan API.
+            </p>
+          </div>
+        </div>
+
+        <div className="rounded-xl border border-neutral-800 bg-[#151515] p-5">
+          <p className="text-xs font-semibold tracking-widest text-[#d4af37]">
+            AKTIVITAS TERBARU
+          </p>
+          <h3 className="mt-2 text-lg font-semibold text-white">
+            Riwayat Aktivitas
+          </h3>
+
+          <div className="mt-5 flex min-h-32 flex-col items-center justify-center rounded-lg border border-dashed border-neutral-800 p-5 text-center">
+            <span className="text-3xl text-neutral-600">◷</span>
+            <p className="mt-3 text-sm text-neutral-400">
+              Belum ada aktivitas yang ditampilkan.
+            </p>
+            <p className="mt-1 text-xs text-neutral-600">
+              Menunggu integrasi data aktivitas dari backend.
+            </p>
+          </div>
         </div>
       </div>
     </section>
