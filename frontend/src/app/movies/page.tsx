@@ -9,6 +9,10 @@ export default function MoviesPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  async function loadMovies() {
+    setLoading(true);
+  }
+
   return (
     <main>
       <h1>Katalog Film</h1>
