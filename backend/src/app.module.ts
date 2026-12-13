@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import Joi from 'joi';
 
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
@@ -11,6 +12,17 @@ import { HealthModule } from './modules/health/health.module.js';
       isGlobal: true,
       envFilePath: '.env',
       cache: true,
+      validationSchema: Joi.object({
+        PORT: Joi.number().port().default(4000),
+
+        DB_HOST: Joi.string().default('localhost'),
+        DB_PORT: Joi.number().port().default(5432),
+        DB_USERNAME: Joi.string().default('postgres'),
+        DB_PASSWORD: Joi.string().allow('').default(''),
+        DB_DATABASE: Joi.string().default('sanflix_db'),
+
+        DATABASE_URL: Joi.string().required(),
+      }),
     }),
     HealthModule,
   ],
