@@ -2,30 +2,10 @@
 import Link from "next/link";
 
 const summary = [
-  {
-    label: "Total Film",
-    value: "—",
-    icon: "▣",
-    color: "text-[#d4af37]",
-  },
-  {
-    label: "Bioskop",
-    value: "—",
-    icon: "▤",
-    color: "text-red-500",
-  },
-  {
-    label: "Jadwal Tayang",
-    value: "—",
-    icon: "◷",
-    color: "text-[#d4af37]",
-  },
-  {
-    label: "Pemesanan",
-    value: "—",
-    icon: "▱",
-    color: "text-red-500",
-  },
+  { label: "Total Film", value: "—", icon: "▣", color: "text-[#d4af37]" },
+  { label: "Bioskop", value: "—", icon: "▤", color: "text-red-500" },
+  { label: "Jadwal Tayang", value: "—", icon: "◷", color: "text-[#d4af37]" },
+  { label: "Pemesanan", value: "—", icon: "▱", color: "text-red-500" },
 ];
 
 const quickMenus = [
@@ -63,9 +43,7 @@ export default function AdminDashboardPage() {
           >
             <div className="flex items-center justify-between">
               <p className="text-sm text-neutral-400">{item.label}</p>
-              <span className={`text-2xl ${item.color}`}>
-                {item.icon}
-              </span>
+              <span className={`text-2xl ${item.color}`}>{item.icon}</span>
             </div>
 
             <p className="mt-4 text-3xl font-bold text-[#e0bd58]">
@@ -81,10 +59,7 @@ export default function AdminDashboardPage() {
 
       <div className="space-y-4">
         <div>
-          <h3 className="text-lg font-semibold text-white">
-            Akses Cepat
-          </h3>
-
+          <h3 className="text-lg font-semibold text-white">Akses Cepat</h3>
           <p className="mt-1 text-sm text-neutral-500">
             Pilih menu untuk membuka halaman pengelolaan.
           </p>
@@ -97,17 +72,37 @@ export default function AdminDashboardPage() {
               href={menu.href}
               className="flex items-center gap-3 rounded-xl border border-neutral-800 bg-[#151515] p-4 transition hover:border-[#8b6b22] hover:bg-[#1b1b1b]"
             >
-              <span className="text-xl text-[#d4af37]">
-                {menu.icon}
-              </span>
-
+              <span className="text-xl text-[#d4af37]">{menu.icon}</span>
               <span className="text-sm font-medium text-neutral-200">
                 {menu.label}
               </span>
-
               <span className="ml-auto text-neutral-500">→</span>
             </Link>
           ))}
+        </div>
+      </div>
+
+      <div className="rounded-xl border border-neutral-800 bg-[#151515] p-5">
+        <p className="text-xs font-semibold tracking-widest text-[#d4af37]">
+          INFORMASI SISTEM
+        </p>
+
+        <h3 className="mt-2 text-lg font-semibold text-white">
+          SANFLIX Management System
+        </h3>
+
+        <p className="mt-2 text-sm leading-6 text-neutral-400">
+          Panel administrator digunakan untuk membantu pengelolaan
+          data film, bioskop, studio, kursi, jadwal tayang, pemesanan,
+          dan pengguna pada sistem SANFLIX.
+        </p>
+
+        <div className="mt-4 flex items-center gap-2 border-t border-neutral-800 pt-4">
+          <span className="h-2 w-2 rounded-full bg-yellow-500" />
+
+          <p className="text-xs text-neutral-500">
+            Integrasi backend menunggu kesepakatan API.
+          </p>
         </div>
       </div>
     </section>
