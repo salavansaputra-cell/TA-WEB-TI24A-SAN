@@ -30,7 +30,9 @@ export default function AdminDashboardPage() {
   return (
     <section className="space-y-6">
       <div>
-        <p className="text-sm text-[#d4af37]">OVERVIEW</p>
+        <p className="text-sm font-semibold tracking-wider text-[#d4af37]">
+          OVERVIEW
+        </p>
 
         <h2 className="mt-1 text-2xl font-bold text-white">
           Dashboard
@@ -45,7 +47,7 @@ export default function AdminDashboardPage() {
         {summary.map((item) => (
           <article
             key={item.label}
-            className="rounded-xl border border-neutral-800 bg-[#151515] p-5 transition hover:border-[#8b6b22]"
+            className="rounded-xl border border-neutral-800 border-t-2 border-t-[#8b6b22] bg-[#151515] p-5 transition duration-300 hover:bg-[#1b1b1b]"
           >
             <div className="flex items-center justify-between">
               <p className="text-sm text-neutral-400">
