@@ -6,6 +6,9 @@ export default function AdminShowtimesPage() {
       <h2 className="text-2xl font-bold text-white">
         Kelola Jadwal Tayang
       </h2>
+      <p className="text-sm text-neutral-400">
+        Halaman pengelolaan jadwal film, studio, waktu, dan harga.
+      </p>
     </section>
   );
 }
