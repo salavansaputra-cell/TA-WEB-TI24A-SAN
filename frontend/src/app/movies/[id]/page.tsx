@@ -1,4 +1,6 @@
-type MovieDetailPageProps = {};
+type MovieDetailPageProps = {
+  params: { id: string };
+};
 
 export default function MovieDetailPage() {
   return (
