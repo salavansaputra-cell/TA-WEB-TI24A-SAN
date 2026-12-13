@@ -1,5 +1,5 @@
 type MovieDetailPageProps = {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 };
 
 export default function MovieDetailPage() {
