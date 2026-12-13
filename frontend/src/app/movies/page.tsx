@@ -12,10 +12,14 @@ export default function MoviesPage() {
     async function loadMovies() {
       try {
         setLoading(true);
+        setError("");
+
         const result = await getPopularMovies(1);
         setMovies(result);
       } catch (err) {
-        console.error(err);
+        setError(
+          err instanceof Error ? err.message : "Terjadi kesalahan."
+        );
       } finally {
         setLoading(false);
       }
