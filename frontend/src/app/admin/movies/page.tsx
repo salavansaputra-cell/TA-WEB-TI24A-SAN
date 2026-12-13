@@ -9,6 +9,12 @@ export default function AdminMoviesPage() {
       <h2 className="text-2xl font-bold text-white">
         Kelola Film
       </h2>
+
+      <p className="text-sm text-neutral-400">
+        Halaman pengelolaan data film SANFLIX.
+        Integrasi API dilakukan setelah kontrak
+        endpoint tersedia.
+      </p>
     </section>
   );
 }
