@@ -1,10 +1,18 @@
-const response = await fetch(
-  `${process.env.NEXT_PUBLIC_API_URL}/movies/popular?page=1`
-);
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
  
-if (!response.ok) {
-  throw new Error("Gagal memuat daftar film");
+export async function getPopularMovies(page = 1): Promise<unknown> {
+  if (!API_BASE_URL) {
+    throw new Error("NEXT_PUBLIC_API_URL belum dikonfigurasi.");
+  }
+ 
+  const response = await fetch(
+    `${API_BASE_URL}/movies/popular?page=${page}`,
+    { cache: "no-store" }
+  );
+ 
+  if (!response.ok) {
+    throw new Error(`Gagal memuat katalog film (${response.status}).`);
+  }
+ 
+  return response.json() as Promise<unknown>;
 }
- 
-const movies = await response.json();
-
