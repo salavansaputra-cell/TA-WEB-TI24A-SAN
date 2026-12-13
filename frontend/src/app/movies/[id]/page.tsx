@@ -2,7 +2,9 @@ type MovieDetailPageProps = {
   params: Promise<{ id: string }>;
 };
 
-export default function MovieDetailPage() {
+export default async function MovieDetailPage({
+  params,
+}: MovieDetailPageProps) {
   return (
     <main>
       <h1>Detail Film</h1>
