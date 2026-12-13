@@ -40,13 +40,46 @@ async function main() {
 
   await prisma.user.upsert({
     where: {
-      email: 'customer@sanflix.com',
+      email: 'customer@gmail.com',
     },
     update: {},
     create: {
       name: 'Customer SANFLIX',
-      email: 'customer@sanflix.com',
+      email: 'customer@gmail.com',
       password: customerPassword,
       role: 'CUSTOMER',
     },
+  });
+
+  // Membuat genre awal
+  const genres = [
+    'Action',
+    'Adventure',
+    'Animation',
+    'Comedy',
+    'Drama',
+    'Horror',
+    'Romance',
+    'Science Fiction',
+    'Thriller',
+  ];
+
+  for (const name of genres) {
+    await prisma.genre.upsert({
+      where: { name },
+      update: {},
+      create: { name },
+    });
+  }
+
+  console.log('Seeder SANFLIX berhasil dijalankan.');
+}
+
+main()
+  .catch((error) => {
+    console.error('Seeder SANFLIX gagal:', error);
+    process.exitCode = 1;
+  })
+  .finally(async () => {
+    await prisma.$disconnect();
   });
