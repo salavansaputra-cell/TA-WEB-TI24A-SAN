@@ -9,13 +9,13 @@ export default function AdminLayout({
   children: ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-[#0b0b0b]">
+    <div className="flex min-h-screen flex-col bg-[#0b0b0b] md:flex-row">
       <AdminSidebar />
 
-      <div>
+      <div className="flex min-w-0 flex-1 flex-col">
         <AdminHeader />
 
-        <main>
+        <main className="flex-1">
           {children}
         </main>
       </div>
