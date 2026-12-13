@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -11,7 +12,8 @@ export default function MoviesPage() {
   useEffect(() => {
     async function loadMovies() {
       try {
-        console.log("Memuat data film.");
+        const result = await getPopularMovies(1);
+        setMovies(result);
       } catch (err) {
         console.error(err);
       }
