@@ -8,7 +8,7 @@ export default async function MovieDetailPage({
   const { id } = await params;
 
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen bg-black">
       <h1>Detail Film</h1>
       <p>ID film: {id}</p>
     </main>
