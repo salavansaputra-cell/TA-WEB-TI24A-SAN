@@ -10,6 +10,10 @@ export default async function MovieDetailPage({
   return (
     <main className="min-h-screen bg-black px-5 py-10 text-white">
       <section className="mx-auto max-w-5xl">
+        <p className="text-sm tracking-[0.25em] text-[#d4af37]">
+          SANFLIX
+        </p>
+
         <h1>Detail Film</h1>
         <p>ID film: {id}</p>
       </section>
