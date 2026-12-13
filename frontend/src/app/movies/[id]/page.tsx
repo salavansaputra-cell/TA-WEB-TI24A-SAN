@@ -9,7 +9,7 @@ export default async function MovieDetailPage({
 
   return (
     <main className="min-h-screen bg-black px-5 py-10 text-white">
-      <section>
+      <section className="mx-auto max-w-5xl">
         <h1>Detail Film</h1>
         <p>ID film: {id}</p>
       </section>
