@@ -6,6 +6,9 @@ export default function AdminUsersPage() {
       <h2 className="text-2xl font-bold text-white">
         Kelola Pengguna
       </h2>
+      <p className="text-sm text-neutral-400">
+        Halaman pengelolaan akun dan role pengguna.
+      </p>
     </section>
   );
 }
