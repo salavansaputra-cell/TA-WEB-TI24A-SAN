@@ -2,23 +2,20 @@
 import Link from "next/link";
 
 const menus = [
-  { label: "Dashboard", href: "/admin" },
-  { label: "Film", href: "/admin/movies" },
-  { label: "Bioskop", href: "/admin/cinemas" },
-  { label: "Studio", href: "/admin/studios" },
-  { label: "Kursi", href: "/admin/seats" },
-  { label: "Jadwal Tayang", href: "/admin/showtimes" },
-  { label: "Pemesanan", href: "/admin/bookings" },
-  { label: "Pengguna", href: "/admin/users" },
+  { label: "Dashboard", href: "/admin", icon: "▦" },
+  { label: "Film", href: "/admin/movies", icon: "▣" },
+  { label: "Bioskop", href: "/admin/cinemas", icon: "▤" },
+  { label: "Studio", href: "/admin/studios", icon: "▥" },
+  { label: "Kursi", href: "/admin/seats", icon: "▧" },
+  { label: "Jadwal Tayang", href: "/admin/showtimes", icon: "◷" },
+  { label: "Pemesanan", href: "/admin/bookings", icon: "▱" },
+  { label: "Pengguna", href: "/admin/users", icon: "♙" },
 ];
 
 export function AdminSidebar() {
   return (
     <aside className="w-64 min-h-screen shrink-0 border-r border-white/10 bg-[#101010] p-5 text-white">
-      <Link
-        href="/admin"
-        className="mb-10 block"
-      >
+      <Link href="/admin" className="mb-10 block">
         <h2 className="text-2xl font-black tracking-widest text-[#d4af37]">
           SANFLIX
         </h2>
@@ -39,9 +36,13 @@ export function AdminSidebar() {
           <Link
             key={menu.href}
             href={menu.href}
-            className="rounded-lg border border-transparent px-3 py-3 text-sm text-neutral-300 transition duration-200 hover:border-[#8b6b22]/30 hover:bg-[#252015] hover:text-[#e0bd58]"
+            className="flex items-center gap-3 rounded-lg border border-transparent px-3 py-3 text-sm text-neutral-300 transition duration-200 hover:border-[#8b6b22]/30 hover:bg-[#252015] hover:text-[#e0bd58]"
           >
-            {menu.label}
+            <span className="w-5 text-center text-lg text-[#d4af37]">
+              {menu.icon}
+            </span>
+
+            <span>{menu.label}</span>
           </Link>
         ))}
       </nav>
