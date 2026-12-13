@@ -45,10 +45,25 @@ export default function MoviesPage() {
     );
   }
 
+  if (error) {
+    return (
+      <main className="min-h-screen bg-black p-8 text-red-400">
+        {error}
+      </main>
+    );
+  }
+
+  if (!movies) {
+    return (
+      <main className="min-h-screen bg-black p-8 text-white">
+        Belum ada data film.
+      </main>
+    );
+  }
+
   return (
     <main>
       <h1>Katalog Film</h1>
-      {error && <p>{error}</p>}
     </main>
   );
 }
