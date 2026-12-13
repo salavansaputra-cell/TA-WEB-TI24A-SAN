@@ -18,9 +18,7 @@ export default function MoviesPage() {
 
         const result = await getPopularMovies(1);
 
-        if (active) {
-          setMovies(result);
-        }
+        if (active) setMovies(result);
       } catch (err) {
         if (active) {
           setError(
@@ -39,10 +37,17 @@ export default function MoviesPage() {
     };
   }, []);
 
+  if (loading) {
+    return (
+      <main className="min-h-screen bg-black p-8 text-white">
+        Memuat katalog film...
+      </main>
+    );
+  }
+
   return (
     <main>
       <h1>Katalog Film</h1>
-      {loading && <p>Memuat katalog film...</p>}
       {error && <p>{error}</p>}
     </main>
   );
