@@ -14,7 +14,10 @@ export default async function MovieDetailPage({
           SANFLIX
         </p>
 
-        <h1>Detail Film</h1>
+        <h1 className="mt-3 text-3xl font-bold">
+          Detail Film
+        </h1>
+
         <p>ID film: {id}</p>
       </section>
     </main>
