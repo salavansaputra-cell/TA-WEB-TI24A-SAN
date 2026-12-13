@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 
 const menus = [
@@ -14,8 +13,8 @@ const menus = [
 
 export function AdminSidebar() {
   return (
-    <aside className="flex min-h-screen w-64 shrink-0 flex-col border-r border-white/10 bg-[#101010] p-5 text-white">
-      <Link href="/admin" className="mb-10 block">
+    <aside className="flex min-h-screen w-full shrink-0 flex-col border-b border-white/10 bg-[#101010] p-5 text-white md:min-h-screen md:w-64 md:border-b-0 md:border-r">
+      <Link href="/admin" className="mb-8 block">
         <h2 className="text-2xl font-black tracking-widest text-[#d4af37]">
           SANFLIX
         </h2>
@@ -31,7 +30,7 @@ export function AdminSidebar() {
         </p>
       </div>
 
-      <nav className="flex flex-1 flex-col gap-2">
+      <nav className="grid flex-1 grid-cols-2 gap-2 md:grid-cols-1">
         {menus.map((menu) => (
           <Link
             key={menu.href}
@@ -54,13 +53,9 @@ export function AdminSidebar() {
           </div>
 
           <div>
-            <p className="text-sm font-semibold text-white">
-              Administrator
-            </p>
+            <p className="text-sm font-semibold text-white">Administrator</p>
 
-            <p className="text-xs text-neutral-500">
-              SANFLIX Management
-            </p>
+            <p className="text-xs text-neutral-500">SANFLIX Management</p>
           </div>
         </div>
       </div>
