@@ -1,4 +1,11 @@
 
+const summary = [
+  { label: "Total Film", value: "—" },
+  { label: "Bioskop", value: "—" },
+  { label: "Jadwal Tayang", value: "—" },
+  { label: "Pemesanan", value: "—" },
+];
+
 export default function AdminDashboardPage() {
   return (
     <section className="space-y-6">
@@ -12,6 +19,15 @@ export default function AdminDashboardPage() {
         <p className="mt-2 text-sm text-neutral-400">
           Ringkasan pengelolaan sistem pemesanan tiket SANFLIX.
         </p>
+      </div>
+
+      <div>
+        {summary.map((item) => (
+          <div key={item.label}>
+            <p>{item.label}</p>
+            <p>{item.value}</p>
+          </div>
+        ))}
       </div>
     </section>
   );
