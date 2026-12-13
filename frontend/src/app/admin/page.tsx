@@ -21,12 +21,24 @@ export default function AdminDashboardPage() {
         </p>
       </div>
 
-      <div>
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {summary.map((item) => (
-          <div key={item.label}>
-            <p>{item.label}</p>
-            <p>{item.value}</p>
-          </div>
+          <article
+            key={item.label}
+            className="rounded-xl border border-neutral-800 bg-[#151515] p-5"
+          >
+            <p className="text-sm text-neutral-400">
+              {item.label}
+            </p>
+
+            <p className="mt-3 text-3xl font-bold text-[#e0bd58]">
+              {item.value}
+            </p>
+
+            <p className="mt-2 text-xs text-neutral-600">
+              Menunggu integrasi API
+            </p>
+          </article>
         ))}
       </div>
     </section>
