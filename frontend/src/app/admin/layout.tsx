@@ -1,25 +1,24 @@
-
 import type { ReactNode } from "react";
 import { AdminSidebar } from "@/components/admin/admin-sidebar";
 import { AdminHeader } from "@/components/admin/admin-header";
 
-export default function AdminLayout({
-  children,
-}: {
-  children: ReactNode;
-}) {
+export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col bg-[#0b0b0b] md:flex-row">
+    <div className="flex min-h-screen flex-col bg-[#0b0b0b] text-white md:flex-row">
       <AdminSidebar />
 
       <div className="flex min-w-0 flex-1 flex-col">
         <AdminHeader />
 
         <main className="min-w-0 flex-1 overflow-x-hidden bg-[#0b0b0b] p-5 sm:p-6 md:p-8">
-          <div className="mx-auto w-full max-w-[1600px]">
-            {children}
-          </div>
+          <div className="mx-auto w-full max-w-[1600px]">{children}</div>
         </main>
+
+        <footer className="border-t border-neutral-800 bg-[#101010] px-6 py-4 text-center">
+          <p className="text-xs text-neutral-500">
+            © 2026 SANFLIX. Sistem Manajemen Pemesanan Tiket Bioskop.
+          </p>
+        </footer>
       </div>
     </div>
   );
