@@ -17,3 +17,49 @@ export class MoviesService {
     private readonly prisma: PrismaService,
     private readonly configService: ConfigService,
   ) {}
+
+  // TMDB API
+
+  private async requestTmdb(path: string): Promise<unknown> {
+    const token = this.configService.get<string>('TMDB_ACCESS_TOKEN');
+    const baseUrl = this.configService.get<string>('TMDB_BASE_URL');
+
+    if (!token || !baseUrl) {
+      throw new ServiceUnavailableException(
+        'Konfigurasi TMDB belum tersedia.',
+      );
+    }
+
+    try {
+      const response = await fetch(
+        `${baseUrl.replace(/\/+$/, '')}${path}`,
+        {
+          method: 'GET',
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: 'application/json',
+          },
+          signal: AbortSignal.timeout(10000),
+        },
+      );
+
+      if (!response.ok) {
+        throw new BadGatewayException(
+          `TMDB API mengalami kesalahan. Status: ${response.status}`,
+        );
+      }
+
+      return await response.json();
+    } catch (error) {
+      if (
+        error instanceof BadGatewayException ||
+        error instanceof ServiceUnavailableException
+      ) {
+        throw error;
+      }
+
+      throw new BadGatewayException(
+        'Tidak dapat terhubung ke layanan TMDB.',
+      );
+    }
+  }
