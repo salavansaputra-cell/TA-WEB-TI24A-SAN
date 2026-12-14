@@ -2,6 +2,8 @@
 import {
   Body,
   Controller,
+  HttpCode,
+  HttpStatus,
   Post,
   Res,
 } from '@nestjs/common';
@@ -10,6 +12,7 @@ import type { Response } from 'express';
 
 import { AuthService } from './auth.service.js';
 import { RegisterDto } from './dto/register.dto.js';
+import { LoginDto } from './dto/login.dto.js';
 
 @Controller('auth')
 export class AuthController {
@@ -30,12 +33,30 @@ export class AuthController {
     });
   }
 
+  // Endpoint Register
   @Post('register')
   async register(
     @Body() registerDto: RegisterDto,
     @Res({ passthrough: true }) response: Response,
   ) {
     const result = await this.authService.register(registerDto);
+
+    this.setAuthCookie(response, result.accessToken);
+
+    return {
+      message: result.message,
+      user: result.user,
+    };
+  }
+
+  // Endpoint Login
+  @Post('login')
+  @HttpCode(HttpStatus.OK)
+  async login(
+    @Body() loginDto: LoginDto,
+    @Res({ passthrough: true }) response: Response,
+  ) {
+    const result = await this.authService.login(loginDto);
 
     this.setAuthCookie(response, result.accessToken);
 
