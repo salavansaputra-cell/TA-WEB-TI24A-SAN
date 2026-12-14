@@ -65,4 +65,21 @@ export class AuthController {
       user: result.user,
     };
   }
+    // Endpoint Logout
+  @Post('logout')
+  @HttpCode(HttpStatus.OK)
+  logout(
+    @Res({ passthrough: true }) response: Response,
+  ) {
+    response.clearCookie('sanflix_token', {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      path: '/',
+    });
+
+    return {
+      message: 'Logout berhasil.',
+    };
+  }
 }
