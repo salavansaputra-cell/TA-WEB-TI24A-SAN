@@ -2,17 +2,29 @@
 import {
   Body,
   Controller,
+  Get,
   HttpCode,
   HttpStatus,
   Post,
+  Req,
   Res,
+  UseGuards,
 } from '@nestjs/common';
 
-import type { Response } from 'express';
+import type { Request, Response } from 'express';
 
 import { AuthService } from './auth.service.js';
 import { RegisterDto } from './dto/register.dto.js';
 import { LoginDto } from './dto/login.dto.js';
+import { JwtAuthGuard } from './guards/jwt-auth.guard.js';
+
+type AuthenticatedRequest = Request & {
+  user: {
+    userId: string;
+    email: string;
+    role: 'ADMIN' | 'CUSTOMER';
+  };
+};
 
 @Controller('auth')
 export class AuthController {
@@ -20,6 +32,7 @@ export class AuthController {
     private readonly authService: AuthService,
   ) {}
 
+  // Mengatur cookie autentikasi
   private setAuthCookie(
     response: Response,
     token: string,
@@ -65,7 +78,8 @@ export class AuthController {
       user: result.user,
     };
   }
-    // Endpoint Logout
+
+  // Endpoint Logout
   @Post('logout')
   @HttpCode(HttpStatus.OK)
   logout(
@@ -80,6 +94,18 @@ export class AuthController {
 
     return {
       message: 'Logout berhasil.',
+    };
+  }
+
+  // Endpoint Profile
+  @Get('profile')
+  @UseGuards(JwtAuthGuard)
+  profile(
+    @Req() request: AuthenticatedRequest,
+  ) {
+    return {
+      message: 'Profil pengguna berhasil diambil.',
+      user: request.user,
     };
   }
 }
