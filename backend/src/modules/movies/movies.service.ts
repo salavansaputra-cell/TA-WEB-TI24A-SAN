@@ -97,3 +97,30 @@ export class MoviesService {
       `/search/movie?query=${encodeURIComponent(keyword)}&language=id-ID&page=${pageNumber}&include_adult=false`,
     );
   }
+
+  // FILTER FILM BERDASARKAN GENRE TMDB
+
+  async discoverMovies(genre: string, page = '1') {
+    if (!genre || !/^\d+$/.test(genre)) {
+      throw new BadRequestException(
+        'ID genre film tidak valid.',
+      );
+    }
+
+    const genreId = Number(genre);
+
+    if (!Number.isSafeInteger(genreId) || genreId <= 0) {
+      throw new BadRequestException(
+        'ID genre film tidak valid.',
+      );
+    }
+
+    const pageNumber = Math.max(
+      1,
+      Math.min(500, Number(page) || 1),
+    );
+
+    return this.requestTmdb(
+      `/discover/movie?include_adult=false&language=id-ID&page=${pageNumber}&region=ID&sort_by=popularity.desc&with_genres=${genreId}`,
+    );
+  }
