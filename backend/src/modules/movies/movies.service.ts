@@ -132,3 +132,25 @@ export class MoviesService {
       '/movie/now_playing?language=id-ID&page=1&region=ID',
     );
   }
+
+  // FILM AKAN DATANG
+
+  async getUpcoming() {
+    return this.requestTmdb(
+      '/movie/upcoming?language=id-ID&page=1&region=ID',
+    );
+  }
+
+  // DETAIL FILM TMDB
+
+  async getTmdbMovie(id: string) {
+    if (!/^\d+$/.test(id)) {
+      throw new BadRequestException(
+        'ID film TMDB tidak valid.',
+      );
+    }
+
+    return this.requestTmdb(
+      `/movie/${encodeURIComponent(id)}?language=id-ID&append_to_response=credits,videos`,
+    );
+  }
