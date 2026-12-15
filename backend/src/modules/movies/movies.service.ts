@@ -76,3 +76,24 @@ export class MoviesService {
       `/movie/popular?language=id-ID&page=${pageNumber}`,
     );
   }
+
+  // PENCARIAN FILM TMDB
+
+  async searchMovies(query: string, page = '1') {
+    const keyword = query?.trim();
+
+    if (!keyword) {
+      throw new BadRequestException(
+        'Kata kunci pencarian film wajib diisi.',
+      );
+    }
+
+    const pageNumber = Math.max(
+      1,
+      Math.min(500, Number(page) || 1),
+    );
+
+    return this.requestTmdb(
+      `/search/movie?query=${encodeURIComponent(keyword)}&language=id-ID&page=${pageNumber}&include_adult=false`,
+    );
+  }
