@@ -63,3 +63,16 @@ export class MoviesService {
       );
     }
   }
+
+   // FILM POPULER TMDB
+
+  async getPopular(page = '1') {
+    const pageNumber = Math.max(
+      1,
+      Math.min(500, Number(page) || 1),
+    );
+
+    return this.requestTmdb(
+      `/movie/popular?language=id-ID&page=${pageNumber}`,
+    );
+  }
