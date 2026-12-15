@@ -253,3 +253,36 @@ export class MoviesService {
 
     return movie;
   }
+
+  // UPDATE FILM
+
+  async update(id: string, dto: UpdateMovieDto) {
+    await this.findOne(id);
+
+    return this.prisma.movie.update({
+      where: { id },
+      data: {
+        tmdbId: dto.tmdbId,
+        title: dto.title,
+        synopsis: dto.synopsis,
+        posterPath: dto.posterPath,
+        backdropPath: dto.backdropPath,
+        duration: dto.duration,
+        releaseDate: dto.releaseDate
+          ? new Date(dto.releaseDate)
+          : undefined,
+        language: dto.language,
+      },
+    });
+  }
+
+  // HAPUS FILM
+
+  async remove(id: string) {
+    await this.findOne(id);
+
+    return this.prisma.movie.delete({
+      where: { id },
+    });
+  }
+}
