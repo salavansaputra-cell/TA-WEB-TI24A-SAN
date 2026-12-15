@@ -124,3 +124,11 @@ export class MoviesService {
       `/discover/movie?include_adult=false&language=id-ID&page=${pageNumber}&region=ID&sort_by=popularity.desc&with_genres=${genreId}`,
     );
   }
+
+  // FILM SEDANG TAYANG
+
+  async getNowPlaying() {
+    return this.requestTmdb(
+      '/movie/now_playing?language=id-ID&page=1&region=ID',
+    );
+  }
