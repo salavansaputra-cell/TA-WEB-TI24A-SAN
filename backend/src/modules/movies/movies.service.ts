@@ -215,3 +215,41 @@ export class MoviesService {
       movie: result,
     };
   }
+
+  // MOVIES DATABASE - POSTGRESQL
+
+  async findAll() {
+    return this.prisma.movie.findMany({
+      include: {
+        genres: {
+          include: {
+            genre: true,
+          },
+        },
+      },
+      orderBy: {
+        createdAt: 'desc',
+      },
+    });
+  }
+
+  async findOne(id: string) {
+    const movie = await this.prisma.movie.findUnique({
+      where: { id },
+      include: {
+        genres: {
+          include: {
+            genre: true,
+          },
+        },
+      },
+    });
+
+    if (!movie) {
+      throw new NotFoundException(
+        'Film tidak ditemukan.',
+      );
+    }
+
+    return movie;
+  }
