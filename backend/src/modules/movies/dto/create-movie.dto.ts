@@ -1,47 +1,54 @@
 ﻿import {
+  IsBoolean,
+  IsDateString,
   IsInt,
   IsNotEmpty,
   IsOptional,
   IsString,
   IsUrl,
   Max,
-  Min,
   MaxLength,
+  Min,
 } from 'class-validator';
 
 export class CreateMovieDto {
+  @IsOptional()
   @IsInt()
   @Min(1)
-  tmdbId!: number;
+  tmdbId?: number;
 
   @IsString()
   @IsNotEmpty()
   @MaxLength(255)
   title!: string;
 
+  @IsOptional()
   @IsString()
-  @IsNotEmpty()
-  synopsis!: string;
+  synopsis?: string;
 
   @IsOptional()
   @IsUrl()
-  posterPath?: string;
+  posterUrl?: string;
 
   @IsOptional()
   @IsUrl()
-  backdropPath?: string;
+  backdropUrl?: string;
 
-  @IsOptional()
   @IsInt()
   @Min(1)
   @Max(500)
-  duration?: number;
+  duration!: number;
 
   @IsOptional()
-  @IsString()
+  @IsDateString()
   releaseDate?: string;
 
   @IsOptional()
   @IsString()
-  language?: string;
+  @MaxLength(20)
+  ageRating?: string;
+
+  @IsOptional()
+  @IsBoolean()
+  isActive?: boolean;
 }

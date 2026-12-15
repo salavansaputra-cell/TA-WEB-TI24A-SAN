@@ -18,7 +18,9 @@ export class MoviesService {
     private readonly configService: ConfigService,
   ) {}
 
+  // ==========================================
   // TMDB API
+  // ==========================================
 
   private async requestTmdb(path: string): Promise<unknown> {
     const token = this.configService.get<string>('TMDB_ACCESS_TOKEN');
@@ -64,7 +66,9 @@ export class MoviesService {
     }
   }
 
-   // FILM POPULER TMDB
+  // ==========================================
+  // FILM POPULER TMDB
+  // ==========================================
 
   async getPopular(page = '1') {
     const pageNumber = Math.max(
@@ -77,7 +81,9 @@ export class MoviesService {
     );
   }
 
+  // ==========================================
   // PENCARIAN FILM TMDB
+  // ==========================================
 
   async searchMovies(query: string, page = '1') {
     const keyword = query?.trim();
@@ -98,7 +104,9 @@ export class MoviesService {
     );
   }
 
+  // ==========================================
   // FILTER FILM BERDASARKAN GENRE TMDB
+  // ==========================================
 
   async discoverMovies(genre: string, page = '1') {
     if (!genre || !/^\d+$/.test(genre)) {
@@ -125,7 +133,9 @@ export class MoviesService {
     );
   }
 
+  // ==========================================
   // FILM SEDANG TAYANG
+  // ==========================================
 
   async getNowPlaying() {
     return this.requestTmdb(
@@ -133,7 +143,9 @@ export class MoviesService {
     );
   }
 
+  // ==========================================
   // FILM AKAN DATANG
+  // ==========================================
 
   async getUpcoming() {
     return this.requestTmdb(
@@ -141,7 +153,9 @@ export class MoviesService {
     );
   }
 
+  // ==========================================
   // DETAIL FILM TMDB
+  // ==========================================
 
   async getTmdbMovie(id: string) {
     if (!/^\d+$/.test(id)) {
@@ -155,11 +169,13 @@ export class MoviesService {
     );
   }
 
-  // SINKRONISASI TMDB KE POSTGRESQL
+  // ==========================================
+  // SINKRONISASI FILM TMDB KE POSTGRESQL
+  // ==========================================
 
   async syncTmdbMovie(id: string) {
     if (!/^\d+$/.test(id)) {
-      throw new NotFoundException(
+      throw new BadRequestException(
         'ID film TMDB tidak valid.',
       );
     }
@@ -174,7 +190,6 @@ export class MoviesService {
       backdrop_path: string | null;
       runtime: number | null;
       release_date: string;
-      original_language: string;
     };
 
     if (!movie.id || !movie.title) {
@@ -185,18 +200,19 @@ export class MoviesService {
 
     const data = {
       title: movie.title,
-      synopsis: movie.overview || 'Sinopsis belum tersedia.',
-      posterPath: movie.poster_path
+      synopsis: movie.overview || null,
+      posterUrl: movie.poster_path
         ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
-        : undefined,
-      backdropPath: movie.backdrop_path
+        : null,
+      backdropUrl: movie.backdrop_path
         ? `https://image.tmdb.org/t/p/w1280${movie.backdrop_path}`
-        : undefined,
-      duration: movie.runtime || undefined,
+        : null,
+      // Schema mewajibkan duration berupa Int.
+      // Nilai 0 digunakan jika TMDB tidak menyediakan runtime.
+      duration: movie.runtime ?? 0,
       releaseDate: movie.release_date
         ? new Date(movie.release_date)
-        : undefined,
-      language: movie.original_language || undefined,
+        : null,
     };
 
     const result = await this.prisma.movie.upsert({
@@ -216,16 +232,14 @@ export class MoviesService {
     };
   }
 
-  // MOVIES DATABASE - POSTGRESQL
+  // ==========================================
+  // MENGAMBIL SEMUA FILM DARI DATABASE
+  // ==========================================
 
   async findAll() {
     return this.prisma.movie.findMany({
       include: {
-        genres: {
-          include: {
-            genre: true,
-          },
-        },
+        genres: true,
       },
       orderBy: {
         createdAt: 'desc',
@@ -233,15 +247,15 @@ export class MoviesService {
     });
   }
 
+  // ==========================================
+  // MENGAMBIL DETAIL FILM DARI DATABASE
+  // ==========================================
+
   async findOne(id: string) {
     const movie = await this.prisma.movie.findUnique({
       where: { id },
       include: {
-        genres: {
-          include: {
-            genre: true,
-          },
-        },
+        genres: true,
       },
     });
 
@@ -254,7 +268,31 @@ export class MoviesService {
     return movie;
   }
 
-  // UPDATE FILM
+  // ==========================================
+  // MENAMBAHKAN FILM
+  // ==========================================
+
+  async create(dto: CreateMovieDto) {
+    return this.prisma.movie.create({
+      data: {
+        tmdbId: dto.tmdbId,
+        title: dto.title,
+        synopsis: dto.synopsis,
+        posterUrl: dto.posterUrl,
+        backdropUrl: dto.backdropUrl,
+        duration: dto.duration,
+        releaseDate: dto.releaseDate
+          ? new Date(dto.releaseDate)
+          : undefined,
+        ageRating: dto.ageRating,
+        isActive: dto.isActive,
+      },
+    });
+  }
+
+  // ==========================================
+  // MEMPERBARUI FILM
+  // ==========================================
 
   async update(id: string, dto: UpdateMovieDto) {
     await this.findOne(id);
@@ -265,18 +303,21 @@ export class MoviesService {
         tmdbId: dto.tmdbId,
         title: dto.title,
         synopsis: dto.synopsis,
-        posterPath: dto.posterPath,
-        backdropPath: dto.backdropPath,
+        posterUrl: dto.posterUrl,
+        backdropUrl: dto.backdropUrl,
         duration: dto.duration,
         releaseDate: dto.releaseDate
           ? new Date(dto.releaseDate)
           : undefined,
-        language: dto.language,
+        ageRating: dto.ageRating,
+        isActive: dto.isActive,
       },
     });
   }
 
-  // HAPUS FILM
+  // ==========================================
+  // MENGHAPUS FILM
+  // ==========================================
 
   async remove(id: string) {
     await this.findOne(id);

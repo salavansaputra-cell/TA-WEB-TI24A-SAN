@@ -10,6 +10,7 @@ import { PrismaModule } from './prisma/prisma.module.js';
 import { HealthModule } from './modules/health/health.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
 import { AdminModule } from './modules/admin/admin.module.js';
+import { MoviesModule } from './modules/movies/movies.module.js';
 
 @Module({
   imports: [
@@ -37,8 +38,10 @@ import { AdminModule } from './modules/admin/admin.module.js';
     HealthModule,
     AuthModule,
     AdminModule,
+    MoviesModule,
   ],
   controllers: [AppController],
   providers: [AppService],
 })
 export class AppModule {}
+
