@@ -154,3 +154,64 @@ export class MoviesService {
       `/movie/${encodeURIComponent(id)}?language=id-ID&append_to_response=credits,videos`,
     );
   }
+
+  // SINKRONISASI TMDB KE POSTGRESQL
+
+  async syncTmdbMovie(id: string) {
+    if (!/^\d+$/.test(id)) {
+      throw new NotFoundException(
+        'ID film TMDB tidak valid.',
+      );
+    }
+
+    const rawMovie = await this.getTmdbMovie(id);
+
+    const movie = rawMovie as {
+      id: number;
+      title: string;
+      overview: string;
+      poster_path: string | null;
+      backdrop_path: string | null;
+      runtime: number | null;
+      release_date: string;
+      original_language: string;
+    };
+
+    if (!movie.id || !movie.title) {
+      throw new NotFoundException(
+        'Data film TMDB tidak ditemukan.',
+      );
+    }
+
+    const data = {
+      title: movie.title,
+      synopsis: movie.overview || 'Sinopsis belum tersedia.',
+      posterPath: movie.poster_path
+        ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
+        : undefined,
+      backdropPath: movie.backdrop_path
+        ? `https://image.tmdb.org/t/p/w1280${movie.backdrop_path}`
+        : undefined,
+      duration: movie.runtime || undefined,
+      releaseDate: movie.release_date
+        ? new Date(movie.release_date)
+        : undefined,
+      language: movie.original_language || undefined,
+    };
+
+    const result = await this.prisma.movie.upsert({
+      where: {
+        tmdbId: movie.id,
+      },
+      create: {
+        tmdbId: movie.id,
+        ...data,
+      },
+      update: data,
+    });
+
+    return {
+      message: 'Film berhasil disinkronkan ke SANFLIX.',
+      movie: result,
+    };
+  }
