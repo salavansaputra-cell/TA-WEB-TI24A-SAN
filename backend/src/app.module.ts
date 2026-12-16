@@ -12,6 +12,8 @@ import { AuthModule } from './modules/auth/auth.module.js';
 import { AdminModule } from './modules/admin/admin.module.js';
 import { MoviesModule } from './modules/movies/movies.module.js';
 import { GenresModule } from './modules/genres/genres.module.js';
+import { CinemasModule } from './modules/cinemas/cinemas.module.js';
+import { StudiosModule } from './modules/studios/studios.module.js';
 
 @Module({
   imports: [
@@ -41,6 +43,14 @@ import { GenresModule } from './modules/genres/genres.module.js';
     AdminModule,
     MoviesModule,
     GenresModule,
+    PrismaModule,
+HealthModule,
+AuthModule,
+AdminModule,
+MoviesModule,
+GenresModule,
+CinemasModule,
+StudiosModule,
   ],
   controllers: [AppController],
   providers: [AppService],
