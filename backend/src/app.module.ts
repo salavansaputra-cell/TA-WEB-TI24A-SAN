@@ -7,6 +7,7 @@ import databaseConfig from './config/database.config.js';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { PrismaModule } from './prisma/prisma.module.js';
+
 import { HealthModule } from './modules/health/health.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
 import { AdminModule } from './modules/admin/admin.module.js';
@@ -14,6 +15,7 @@ import { MoviesModule } from './modules/movies/movies.module.js';
 import { GenresModule } from './modules/genres/genres.module.js';
 import { CinemasModule } from './modules/cinemas/cinemas.module.js';
 import { StudiosModule } from './modules/studios/studios.module.js';
+import { SeatsModule } from './modules/seats/seats.module.js';
 
 @Module({
   imports: [
@@ -43,14 +45,9 @@ import { StudiosModule } from './modules/studios/studios.module.js';
     AdminModule,
     MoviesModule,
     GenresModule,
-    PrismaModule,
-HealthModule,
-AuthModule,
-AdminModule,
-MoviesModule,
-GenresModule,
-CinemasModule,
-StudiosModule,
+    CinemasModule,
+    StudiosModule,
+    SeatsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
