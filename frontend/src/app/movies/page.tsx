@@ -1,0 +1,43 @@
+﻿import Link from "next/link";
+
+export default function MoviesPage() {
+  return (
+    <main className="flex min-h-screen flex-col bg-[#090909] text-white">
+      <header className="border-b border-white/10 bg-black/80">
+        <nav className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-5">
+          <Link href="/" className="text-2xl font-black tracking-[0.2em]">
+            <span className="text-[#d8ad55]">SAN</span>FLIX
+          </Link>
+          <Link href="/" className="text-sm text-gray-300 transition hover:text-[#d8ad55]">
+            Kembali ke Beranda
+          </Link>
+        </nav>
+      </header>
+
+      <section className="flex flex-1 items-center justify-center px-6 py-20 text-center">
+        <div className="max-w-xl">
+          <p className="text-xs font-bold tracking-[0.4em] text-[#d8ad55]">
+            SANFLIX CINEMA
+          </p>
+          <h1 className="mt-5 text-4xl font-black sm:text-5xl">
+            KATALOG <span className="text-[#d8ad55]">FILM</span>
+          </h1>
+          <p className="mt-5 text-sm leading-7 text-neutral-400 sm:text-base">
+            Katalog film SANFLIX sedang dipersiapkan. Daftar film dan informasi
+            penayangan akan tersedia setelah integrasi backend pada Progress 2.
+          </p>
+          <Link
+            href="/"
+            className="mt-8 inline-flex rounded-lg border border-[#d8ad55] px-7 py-3 text-sm font-bold text-[#d8ad55] transition hover:bg-[#d8ad55] hover:text-black"
+          >
+            KEMBALI KE BERANDA
+          </Link>
+        </div>
+      </section>
+
+      <footer className="border-t border-white/10 px-6 py-6 text-center text-xs text-gray-500">
+        Copyright 2026 SANFLIX. All Rights Reserved.
+      </footer>
+    </main>
+  );
+}
