@@ -1,79 +1,43 @@
-import { useEffect, useState } from "react";
-import { getPopularMovies } from "@/lib/movies-api";
- "use client";
+﻿import Link from "next/link";
 
 export default function MoviesPage() {
-  const [movies, setMovies] = useState<unknown>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
- 
-  useEffect(() => {
-    let active = true;
- 
-    async function loadMovies() {
-      try {
-        setLoading(true);
-        setError("");
- 
-        const result = await getPopularMovies(1);
- 
-        if (active) {
-          setMovies(result);
-        }
-      } catch (err) {
-        if (active) {
-          setError(
-            err instanceof Error ? err.message : "Terjadi kesalahan."
-          );
-        }
-      } finally {
-        if (active) setLoading(false);
-      }
-    }
- 
-    loadMovies();
- 
-    return () => {
-      active = false;
-    };
-  }, []);
- 
-  if (loading) {
-    return <main className="min-h-screen bg-black p-8 text-white">
-      Memuat katalog film...
-    </main>;
-  }
- 
-  if (error) {
-    return <main className="min-h-screen bg-black p-8 text-red-400">
-      {error}
-    </main>;
-  }
- 
-  if (!movies) {
-    return <main className="min-h-screen bg-black p-8 text-white">
-      Belum ada data film.
-    </main>;
-  }
- 
   return (
-    <main className="min-h-screen bg-black px-5 py-10 text-white">
-      <section className="mx-auto max-w-7xl">
-        <p className="mb-2 text-sm font-semibold tracking-[0.25em] text-[#d4af37]">
-          SANFLIX
-        </p>
-        <h1 className="mb-6 text-3xl font-bold">Katalog Film</h1>
- 
-        {/* TODO:
-            Setelah response backend diperiksa:
-            1. Tetapkan tipe Movie.
-            2. Ambil array film dari bentuk response yang benar.
-            3. Render MovieCard untuk setiap film.
-        */}
-        <pre className="overflow-auto rounded-lg border border-white/10 p-4 text-xs text-neutral-300">
-          {JSON.stringify(movies, null, 2)}
-        </pre>
+    <main className="flex min-h-screen flex-col bg-[#090909] text-white">
+      <header className="border-b border-white/10 bg-black/80">
+        <nav className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-5">
+          <Link href="/" className="text-2xl font-black tracking-[0.2em]">
+            <span className="text-[#d8ad55]">SAN</span>FLIX
+          </Link>
+          <Link href="/" className="text-sm text-gray-300 transition hover:text-[#d8ad55]">
+            Kembali ke Beranda
+          </Link>
+        </nav>
+      </header>
+
+      <section className="flex flex-1 items-center justify-center px-6 py-20 text-center">
+        <div className="max-w-xl">
+          <p className="text-xs font-bold tracking-[0.4em] text-[#d8ad55]">
+            SANFLIX CINEMA
+          </p>
+          <h1 className="mt-5 text-4xl font-black sm:text-5xl">
+            KATALOG <span className="text-[#d8ad55]">FILM</span>
+          </h1>
+          <p className="mt-5 text-sm leading-7 text-neutral-400 sm:text-base">
+            Katalog film SANFLIX sedang dipersiapkan. Daftar film dan informasi
+            penayangan akan tersedia setelah integrasi backend pada Progress 2.
+          </p>
+          <Link
+            href="/"
+            className="mt-8 inline-flex rounded-lg border border-[#d8ad55] px-7 py-3 text-sm font-bold text-[#d8ad55] transition hover:bg-[#d8ad55] hover:text-black"
+          >
+            KEMBALI KE BERANDA
+          </Link>
+        </div>
       </section>
+
+      <footer className="border-t border-white/10 px-6 py-6 text-center text-xs text-gray-500">
+        Copyright 2026 SANFLIX. All Rights Reserved.
+      </footer>
     </main>
   );
 }

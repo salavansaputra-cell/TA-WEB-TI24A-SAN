@@ -1,0 +1,55 @@
+
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000/api";
+
+type ApiOptions = RequestInit;
+
+export async function apiFetch<T>(
+  endpoint: string,
+  options: ApiOptions = {},
+): Promise<T> {
+  const headers = new Headers(options.headers);
+
+  if (
+    options.body &&
+    !(options.body instanceof FormData) &&
+    !headers.has("Content-Type")
+  ) {
+    headers.set("Content-Type", "application/json");
+  }
+
+  const response = await fetch(
+    `${API_BASE_URL}${endpoint.startsWith("/") ? endpoint : `/${endpoint}`}`,
+    {
+      ...options,
+      headers,
+      credentials: "include",
+      cache: "no-store",
+    },
+  );
+
+  if (!response.ok) {
+    let message = `Permintaan gagal (${response.status})`;
+
+    try {
+      const result = await response.json();
+      if (result.message) {
+        message = Array.isArray(result.message)
+          ? result.message.join(", ")
+          : result.message;
+      }
+    } catch {
+      // Gunakan pesan default jika response bukan JSON.
+    }
+
+    throw new Error(message);
+  }
+
+  if (response.status === 204) {
+    return undefined as T;
+  }
+
+  return response.json() as Promise<T>;
+}
+
+export { API_BASE_URL };

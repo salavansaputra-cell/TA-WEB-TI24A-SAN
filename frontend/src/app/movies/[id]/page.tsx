@@ -1,30 +1,46 @@
-type MovieDetailPageProps = {
-  params: Promise<{ id: string }>;
-};
- 
-export default async function MovieDetailPage({
-  params,
-}: MovieDetailPageProps) {
-  const { id } = await params;
- 
+﻿import Link from "next/link";
+
+export default function MovieDetailPage() {
   return (
-    <main className="min-h-screen bg-black px-5 py-10 text-white">
-      <section className="mx-auto max-w-5xl">
-        <p className="text-sm tracking-[0.25em] text-[#d4af37]">
-          SANFLIX
-        </p>
-        <h1 className="mt-3 text-3xl font-bold">Detail Film</h1>
-        <p className="mt-3 text-neutral-400">
-          ID film: {id}
-        </p>
- 
-        {/* TODO:
-            Hubungkan ke endpoint detail yang sudah dikonfirmasi.
-            Tampilkan poster, judul, sinopsis, genre, durasi,
-            tanggal rilis, dan informasi lain hanya jika tersedia
-            pada response backend dan memang ada pada desain lama.
-        */}
+    <main className="flex min-h-screen flex-col bg-[#090909] text-white">
+      <header className="border-b border-white/10 bg-black/80">
+        <nav className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-5">
+          <Link href="/" className="text-2xl font-black tracking-[0.2em]">
+            <span className="text-[#d8ad55]">SAN</span>FLIX
+          </Link>
+          <Link
+            href="/movies"
+            className="text-sm text-gray-300 transition hover:text-[#d8ad55]"
+          >
+            Katalog Film
+          </Link>
+        </nav>
+      </header>
+
+      <section className="flex flex-1 items-center justify-center px-6 py-20 text-center">
+        <div className="max-w-xl">
+          <p className="text-xs font-bold tracking-[0.4em] text-[#d8ad55]">
+            SANFLIX CINEMA
+          </p>
+          <h1 className="mt-5 text-4xl font-black sm:text-5xl">
+            DETAIL <span className="text-[#d8ad55]">FILM</span>
+          </h1>
+          <p className="mt-5 text-sm leading-7 text-neutral-400 sm:text-base">
+            Informasi detail film akan tersedia setelah integrasi backend
+            pada Progress 2.
+          </p>
+          <Link
+            href="/movies"
+            className="mt-8 inline-flex rounded-lg border border-[#d8ad55] px-7 py-3 text-sm font-bold text-[#d8ad55] transition hover:bg-[#d8ad55] hover:text-black"
+          >
+            KEMBALI KE KATALOG
+          </Link>
+        </div>
       </section>
+
+      <footer className="border-t border-white/10 px-6 py-6 text-center text-xs text-gray-500">
+        Copyright 2026 SANFLIX. All Rights Reserved.
+      </footer>
     </main>
   );
 }
