@@ -7,6 +7,7 @@ export type Genre = {
 
 export type Movie = {
   id: string;
+  tmdbId: number | null;
 };
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
