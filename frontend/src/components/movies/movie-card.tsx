@@ -29,6 +29,8 @@ export default function MovieCard({ movie }: MovieCardProps) {
               Poster belum tersedia
             </div>
           )}
+
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent" />
         </div>
 
         <div className="space-y-3 p-4">
