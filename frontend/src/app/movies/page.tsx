@@ -168,6 +168,34 @@ export default function MoviesPage() {
             ))}
           </div>
         </div>
+
+        {loading ? (
+          <div className="py-24 text-center">
+            <div className="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-[#d8ad55]/20 border-t-[#d8ad55]" />
+
+            <p className="mt-5 text-sm text-neutral-400">
+              Sedang memuat katalog film...
+            </p>
+          </div>
+        ) : error ? (
+          <div className="rounded-2xl border border-red-500/20 bg-red-500/5 px-6 py-12 text-center">
+            <p className="font-semibold text-red-400">
+              Gagal Memuat Katalog Film
+            </p>
+
+            <p className="mt-3 text-sm text-neutral-400">{error}</p>
+
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="mt-6 rounded-lg bg-[#d8ad55] px-6 py-3 text-sm font-bold text-black transition hover:bg-[#edc777]"
+            >
+              Coba Lagi
+            </button>
+          </div>
+        ) : (
+          <MovieGrid movies={filteredMovies} />
+        )}
       </section>
 
       <footer className="border-t border-white/10 px-5 py-7 text-center text-xs text-neutral-500">
