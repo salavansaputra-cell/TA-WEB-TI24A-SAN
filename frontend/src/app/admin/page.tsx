@@ -7,6 +7,12 @@ type SummaryItem = {
   color: string;
 };
 
+type QuickMenuItem = {
+  label: string;
+  href: string;
+  icon: string;
+};
+
 const summary: SummaryItem[] = [
   { label: "Total Film", value: "-", icon: "FL", color: "text-[#d4af37]" },
   { label: "Bioskop", value: "-", icon: "BK", color: "text-red-500" },
@@ -14,7 +20,7 @@ const summary: SummaryItem[] = [
   { label: "Pemesanan", value: "-", icon: "PM", color: "text-red-500" },
 ];
 
-const quickMenus = [
+const quickMenus: QuickMenuItem[] = [
   { label: "Kelola Film", href: "/admin/movies", icon: "FL" },
   { label: "Kelola Bioskop", href: "/admin/cinemas", icon: "BK" },
   { label: "Kelola Studio", href: "/admin/studios", icon: "ST" },
