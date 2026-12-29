@@ -22,5 +22,9 @@ export default function MovieGrid({ movies }: MovieGridProps) {
     );
   }
 
-  return <div>Daftar film</div>;
+  return (
+    <div className="grid grid-cols-2 gap-4">
+      Daftar film
+    </div>
+  );
 }
