@@ -5,6 +5,10 @@ export type Genre = {
   name: string;
 };
 
+export type Movie = {
+  id: string;
+};
+
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
 export async function getPopularMovies(page = 1): Promise<unknown> {
