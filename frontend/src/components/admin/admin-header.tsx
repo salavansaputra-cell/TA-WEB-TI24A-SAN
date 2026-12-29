@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const pageTitles: Record<string, string> = {
@@ -21,20 +22,21 @@ export function AdminHeader() {
   return (
     <header className="flex w-full flex-wrap items-center justify-between gap-3 border-b border-neutral-800 bg-[#151515] px-4 py-4 sm:gap-4 sm:px-6">
       <div className="min-w-0 flex-1 space-y-2">
-        <div className="flex items-center gap-2">
-          <span className="h-2 w-2 shrink-0 rounded-full bg-[#d4af37]" />
-          <p className="truncate text-[10px] font-semibold uppercase tracking-[0.25em] text-[#d4af37]">
-            SANFLIX MANAGEMENT
-          </p>
-        </div>
+        <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#d4af37]">
+          SANFLIX MANAGEMENT
+        </p>
 
         <h1 className="truncate text-base font-bold tracking-wide text-white sm:text-lg">
           {pageTitle}
         </h1>
 
-        <p className="text-xs leading-relaxed text-neutral-500">
-          Sistem Manajemen Pemesanan Tiket Bioskop
-        </p>
+        <div className="flex items-center gap-2 text-xs text-neutral-500">
+          <Link href="/admin" className="transition hover:text-[#d4af37]">
+            Admin
+          </Link>
+          <span>/</span>
+          <span className="text-neutral-300">{pageTitle}</span>
+        </div>
       </div>
 
       <div className="flex shrink-0 items-center gap-2 rounded-xl border border-white/5 bg-[#101010] p-2 sm:gap-3">
