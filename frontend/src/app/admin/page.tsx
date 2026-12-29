@@ -54,7 +54,10 @@ export default function AdminDashboardPage() {
           >
             <div className="flex items-center justify-between gap-2">
               <p className="text-sm text-neutral-400">{item.label}</p>
-              <span className={`text-sm font-bold ${item.color}`}>
+              <span
+                aria-hidden="true"
+                className={`text-sm font-bold ${item.color}`}
+              >
                 {item.icon}
               </span>
             </div>
@@ -66,32 +69,45 @@ export default function AdminDashboardPage() {
         ))}
       </section>
 
-      <div className="space-y-4">
+      <section aria-labelledby="quick-menu-title" className="space-y-4">
         <div>
-          <h3 className="text-lg font-semibold text-white">Akses Cepat</h3>
+          <h3
+            id="quick-menu-title"
+            className="text-lg font-semibold text-white"
+          >
+            Akses Cepat
+          </h3>
           <p className="mt-1 text-sm text-neutral-500">
             Pilih menu untuk membuka halaman pengelolaan.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {quickMenus.map((menu) => (
-            <Link
-              key={menu.href}
-              href={menu.href}
-              className="flex items-center gap-3 rounded-xl border border-neutral-800 bg-[#151515] p-4 transition duration-300 hover:border-[#8b6b22] hover:bg-[#1b1b1b]"
-            >
-              <span className="flex h-8 w-8 items-center justify-center rounded-md bg-[#252015] text-xs font-bold text-[#d4af37]">
-                {menu.icon}
-              </span>
-              <span className="text-sm font-medium text-neutral-200">
-                {menu.label}
-              </span>
-              <span className="ml-auto text-neutral-500">{">"}</span>
-            </Link>
-          ))}
-        </div>
-      </div>
+        <nav aria-label="Menu pengelolaan">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {quickMenus.map((menu) => (
+              <Link
+                key={menu.href}
+                href={menu.href}
+                aria-label={menu.label}
+                className="flex items-center gap-3 rounded-xl border border-neutral-800 bg-[#151515] p-4 transition duration-300 hover:border-[#8b6b22] hover:bg-[#1b1b1b]"
+              >
+                <span
+                  aria-hidden="true"
+                  className="flex h-8 w-8 items-center justify-center rounded-md bg-[#252015] text-xs font-bold text-[#d4af37]"
+                >
+                  {menu.icon}
+                </span>
+                <span className="text-sm font-medium text-neutral-200">
+                  {menu.label}
+                </span>
+                <span aria-hidden="true" className="ml-auto text-neutral-500">
+                  {">"}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </nav>
+      </section>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="rounded-xl border border-neutral-800 bg-[#151515] p-5">
@@ -107,7 +123,10 @@ export default function AdminDashboardPage() {
             sistem SANFLIX.
           </p>
           <div className="mt-4 flex items-start gap-2 border-t border-neutral-800 pt-4">
-            <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-yellow-500" />
+            <span
+              aria-hidden="true"
+              className="mt-1 h-2 w-2 shrink-0 rounded-full bg-yellow-500"
+            />
             <p className="text-xs leading-5 text-neutral-500">
               Integrasi backend menunggu kesepakatan API.
             </p>
@@ -122,7 +141,12 @@ export default function AdminDashboardPage() {
             Riwayat Aktivitas
           </h3>
           <div className="mt-5 flex min-h-32 flex-col items-center justify-center rounded-lg border border-dashed border-neutral-800 p-5 text-center">
-            <span className="text-2xl font-bold text-neutral-600">--</span>
+            <span
+              aria-hidden="true"
+              className="text-2xl font-bold text-neutral-600"
+            >
+              --
+            </span>
             <p className="mt-3 text-sm text-neutral-400">
               Belum ada aktivitas yang ditampilkan.
             </p>
