@@ -7,6 +7,8 @@ import { getMovies, type Movie } from "@/lib/movies-api";
 
 export default function MoviesPage() {
   const [movies, setMovies] = useState<Movie[]>([]);
+  const [search, setSearch] = useState("");
+  const [selectedGenre, setSelectedGenre] = useState("Semua");
 
   return (
     <main className="flex min-h-screen flex-col bg-[#090909] text-white">
