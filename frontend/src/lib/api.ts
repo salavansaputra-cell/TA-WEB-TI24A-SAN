@@ -19,6 +19,10 @@ export async function apiFetch<T>(
 
   let token: string | null = null;
 
+  if (typeof window !== "undefined") {
+    token = window.localStorage.getItem("sanflix_token");
+  }
+
   const normalizedEndpoint = endpoint.startsWith("/")
     ? endpoint
     : `/${endpoint}`;
