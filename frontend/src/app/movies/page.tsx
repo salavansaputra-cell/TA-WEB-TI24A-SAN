@@ -12,6 +12,41 @@ export default function MoviesPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  useEffect(() => {
+    let active = true;
+
+    async function loadMovies() {
+      try {
+        setLoading(true);
+        setError("");
+
+        const result = await getMovies();
+
+        if (active) {
+          setMovies(result);
+        }
+      } catch (err) {
+        if (active) {
+          setError(
+            err instanceof Error
+              ? err.message
+              : "Gagal mengambil data film.",
+          );
+        }
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    }
+
+    loadMovies();
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <main className="flex min-h-screen flex-col bg-[#090909] text-white">
       <header className="border-b border-white/10 bg-black/80">
