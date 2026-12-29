@@ -1,5 +1,10 @@
 import { apiFetch } from "./api";
 
+export type Genre = {
+  id: string;
+  name: string;
+};
+
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
 export async function getPopularMovies(page = 1): Promise<unknown> {
