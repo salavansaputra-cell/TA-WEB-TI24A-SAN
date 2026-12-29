@@ -65,6 +65,8 @@ export async function apiFetch<T>(
 }
 
 export function saveAuthToken(token: string): void {
+  if (typeof window !== "undefined") {
+  }
 }
 
 export { API_BASE_URL };
