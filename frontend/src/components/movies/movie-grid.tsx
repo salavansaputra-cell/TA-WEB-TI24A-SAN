@@ -10,7 +10,10 @@ export default function MovieGrid({ movies }: MovieGridProps) {
     return (
       <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-16 text-center">
         <div className="mb-4 text-5xl">🎬</div>
-        <h2>Belum ada film</h2>
+
+        <h2 className="text-xl font-bold text-white">
+          Film Tidak Ditemukan
+        </h2>
       </div>
     );
   }
