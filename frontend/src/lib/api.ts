@@ -66,6 +66,7 @@ export async function apiFetch<T>(
 
 export function saveAuthToken(token: string): void {
   if (typeof window !== "undefined") {
+    window.localStorage.setItem("sanflix_token", token);
   }
 }
 
