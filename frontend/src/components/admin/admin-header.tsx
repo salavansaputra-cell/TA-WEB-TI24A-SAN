@@ -1,4 +1,3 @@
-
 export function AdminHeader() {
   return (
     <header className="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-800 bg-[#151515] px-4 py-4 sm:px-6">
@@ -22,13 +21,8 @@ export function AdminHeader() {
         </div>
 
         <div className="hidden sm:block">
-          <p className="text-sm font-semibold text-white">
-            Administrator
-          </p>
-
-          <p className="text-xs text-neutral-500">
-            Admin Panel
-          </p>
+          <p className="text-sm font-semibold text-white">Administrator</p>
+          <p className="text-xs text-neutral-500">Admin Panel</p>
         </div>
 
         <span className="rounded-full border border-[#8b6b22] bg-[#252015] px-2.5 py-1.5 text-[10px] font-semibold tracking-wider text-[#e0bd58] sm:px-3 sm:text-xs">
