@@ -12,6 +12,7 @@ export type Movie = {
   synopsis: string | null;
   posterUrl: string | null;
   backdropUrl: string | null;
+  duration: number;
 };
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
