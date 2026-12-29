@@ -43,7 +43,10 @@ export default function AdminDashboardPage() {
         </p>
       </header>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section
+        aria-label="Ringkasan statistik"
+        className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+      >
         {summary.map((item) => (
           <article
             key={item.label}
@@ -58,12 +61,10 @@ export default function AdminDashboardPage() {
             <p className="mt-4 text-3xl font-bold text-[#e0bd58]">
               {item.value}
             </p>
-            <p className="mt-2 text-xs text-neutral-600">
-              Menunggu integrasi API
-            </p>
+            <p className="mt-2 text-xs text-neutral-500">Data belum tersedia</p>
           </article>
         ))}
-      </div>
+      </section>
 
       <div className="space-y-4">
         <div>
