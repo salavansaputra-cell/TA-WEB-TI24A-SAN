@@ -6,6 +6,14 @@ type MovieGridProps = {
 };
 
 export default function MovieGrid({ movies }: MovieGridProps) {
+  if (movies.length === 0) {
+    return (
+      <div>
+        <h2>Belum ada film</h2>
+      </div>
+    );
+  }
+
   return (
     <div>
       <h2>Daftar Film</h2>
