@@ -17,7 +17,18 @@ const pageTitles: Record<string, string> = {
 
 export function AdminHeader() {
   const pathname = usePathname();
-  const pageTitle = pageTitles[pathname] ?? "Panel Administrator";
+
+  const matchedPath = Object.keys(pageTitles)
+    .filter(
+      (path) =>
+        pathname === path ||
+        (path !== "/admin" && pathname.startsWith(`${path}/`)),
+    )
+    .sort((a, b) => b.length - a.length)[0];
+
+  const pageTitle = matchedPath
+    ? pageTitles[matchedPath]
+    : "Panel Administrator";
 
   return (
     <header className="flex w-full flex-wrap items-center justify-between gap-3 border-b border-neutral-800 bg-[#151515] px-4 py-4 sm:gap-4 sm:px-6">
