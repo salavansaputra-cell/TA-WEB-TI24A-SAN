@@ -15,12 +15,23 @@ export default function MovieCard({ movie }: MovieCardProps) {
     <article className="overflow-hidden rounded-2xl border border-white/10 bg-[#111111]">
       <Link href={`/movies/${movie.id}`} className="block">
         <div className="relative aspect-[2/3] overflow-hidden bg-[#1b1b1b]">
-          <h2 className="absolute bottom-4 left-4 z-10 text-lg font-bold text-white">
-            {movie.title}
-          </h2>
+          {movie.posterUrl ? (
+            <Image
+              src={movie.posterUrl}
+              alt={`Poster ${movie.title}`}
+              fill
+              unoptimized
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+              className="object-cover"
+            />
+          ) : null}
         </div>
 
         <div className="space-y-3 p-4">
+          <h2 className="text-lg font-bold text-white">
+            {movie.title}
+          </h2>
+
           <p className="text-xs text-neutral-500">{duration}</p>
         </div>
       </Link>
