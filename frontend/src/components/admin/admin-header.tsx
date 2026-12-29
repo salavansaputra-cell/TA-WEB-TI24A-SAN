@@ -48,12 +48,14 @@ export function AdminHeader() {
           >
             Admin
           </Link>
-          <span>/</span>
-          <span className="truncate text-neutral-300">{pageTitle}</span>
+          <span className="text-neutral-700">/</span>
+          <span className="truncate font-medium text-[#e0bd58]">
+            {pageTitle}
+          </span>
         </div>
       </div>
 
-      <div className="flex shrink-0 items-center gap-2 rounded-xl border border-white/5 bg-[#101010] p-2 sm:gap-3">
+      <div className="flex shrink-0 items-center gap-2 rounded-xl border border-[#8b6b22]/20 bg-[#101010] p-2 sm:gap-3">
         <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#8b6b22] bg-[#252015] font-bold text-[#d4af37] sm:h-10 sm:w-10">
           A
         </div>
