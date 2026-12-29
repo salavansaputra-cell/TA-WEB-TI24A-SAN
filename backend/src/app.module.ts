@@ -1,4 +1,4 @@
-﻿
+
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import Joi from 'joi';
@@ -11,6 +11,7 @@ import { PrismaModule } from './prisma/prisma.module.js';
 import { HealthModule } from './modules/health/health.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
 import { MoviesModule } from './modules/movies/movies.module.js';
+import { GenresModule } from './modules/genres/genres.module.js';
 
 @Module({
   imports: [
@@ -36,8 +37,10 @@ import { MoviesModule } from './modules/movies/movies.module.js';
     HealthModule,
     AuthModule,
     MoviesModule,
+    GenresModule,
   ],
   controllers: [AppController],
   providers: [AppService],
 })
 export class AppModule {}
+
