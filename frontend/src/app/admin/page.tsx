@@ -112,8 +112,11 @@ export default function AdminDashboardPage() {
         </nav>
       </section>
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <section className="rounded-xl border border-neutral-800 bg-[#151515] p-5">
+      <section
+        aria-label="Informasi dan aktivitas"
+        className="grid grid-cols-1 gap-4 lg:grid-cols-2"
+      >
+        <article className="rounded-xl border border-neutral-800 bg-[#151515] p-5">
           <p className="text-xs font-semibold tracking-widest text-[#d4af37]">
             INFORMASI SISTEM
           </p>
@@ -134,9 +137,9 @@ export default function AdminDashboardPage() {
               Integrasi backend menunggu kesepakatan API.
             </p>
           </div>
-        </section>
+        </article>
 
-        <section className="rounded-xl border border-neutral-800 bg-[#151515] p-5">
+        <article className="rounded-xl border border-neutral-800 bg-[#151515] p-5">
           <p className="text-xs font-semibold tracking-widest text-[#d4af37]">
             AKTIVITAS TERBARU
           </p>
@@ -157,8 +160,8 @@ export default function AdminDashboardPage() {
               Menunggu integrasi data aktivitas dari backend.
             </p>
           </div>
-        </section>
-      </div>
+        </article>
+      </section>
     </section>
   );
 }
