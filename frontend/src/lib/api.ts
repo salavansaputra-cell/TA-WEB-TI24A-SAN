@@ -79,6 +79,8 @@ export function getAuthToken(): string | null {
 }
 
 export function removeAuthToken(): void {
+  if (typeof window !== "undefined") {
+  }
 }
 
 export { API_BASE_URL };
