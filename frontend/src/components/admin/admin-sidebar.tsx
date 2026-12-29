@@ -43,8 +43,11 @@ export function AdminSidebar() {
       </Link>
 
       <nav className="flex-1 space-y-5">
-        {menuGroups.map((group) => (
-          <div key={group.title}>
+        {menuGroups.map((group, index) => (
+          <div
+            key={group.title}
+            className={index > 0 ? "border-t border-white/10 pt-4" : ""}
+          >
             <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.25em] text-neutral-500">
               {group.title}
             </p>
