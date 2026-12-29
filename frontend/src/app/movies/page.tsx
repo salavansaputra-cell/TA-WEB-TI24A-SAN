@@ -88,6 +88,27 @@ export default function MoviesPage() {
         </nav>
       </header>
 
+      <section className="relative overflow-hidden border-b border-white/10 bg-gradient-to-br from-[#211909] via-[#100e09] to-[#090909] px-5 py-16 sm:px-8 sm:py-24">
+        <div className="absolute -right-20 -top-24 h-80 w-80 rounded-full bg-[#d8ad55]/10 blur-[100px]" />
+
+        <div className="relative mx-auto max-w-7xl">
+          <p className="text-xs font-bold tracking-[0.4em] text-[#d8ad55]">
+            SANFLIX CINEMA EXPERIENCE
+          </p>
+
+          <h1 className="mt-5 text-4xl font-black sm:text-6xl">
+            JELAJAHI
+            <br />
+            <span className="text-[#d8ad55]">DUNIA FILM</span>
+          </h1>
+
+          <p className="mt-5 max-w-xl text-sm leading-7 text-neutral-400 sm:text-base">
+            Temukan film favoritmu dan nikmati pengalaman menonton
+            yang lebih berkesan bersama SANFLIX.
+          </p>
+        </div>
+      </section>
+
       <section className="flex flex-1 items-center justify-center px-6 py-20 text-center">
         <div className="max-w-xl">
           <p className="text-xs font-bold tracking-[0.4em] text-[#d8ad55]">
