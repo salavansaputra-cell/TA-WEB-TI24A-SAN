@@ -14,6 +14,7 @@ export type Movie = {
   backdropUrl: string | null;
   duration: number;
   releaseDate: string | null;
+  ageRating: string | null;
 };
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
