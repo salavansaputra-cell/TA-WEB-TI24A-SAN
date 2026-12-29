@@ -8,7 +8,7 @@ type MovieGridProps = {
 export default function MovieGrid({ movies }: MovieGridProps) {
   if (movies.length === 0) {
     return (
-      <div>
+      <div className="rounded-2xl border border-white/10 px-6 py-16 text-center">
         <h2>Belum ada film</h2>
       </div>
     );
