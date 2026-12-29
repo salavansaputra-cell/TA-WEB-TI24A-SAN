@@ -24,7 +24,11 @@ export default function MovieCard({ movie }: MovieCardProps) {
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
               className="object-cover"
             />
-          ) : null}
+          ) : (
+            <div className="flex h-full items-center justify-center px-5 text-center text-sm text-neutral-500">
+              Poster belum tersedia
+            </div>
+          )}
         </div>
 
         <div className="space-y-3 p-4">
