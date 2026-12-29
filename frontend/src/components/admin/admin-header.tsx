@@ -31,9 +31,9 @@ export function AdminHeader() {
     : "Panel Administrator";
 
   return (
-    <header className="flex w-full flex-wrap items-center justify-between gap-3 border-b border-neutral-800 bg-[#151515] px-4 py-4 sm:gap-4 sm:px-6">
+    <header className="flex w-full flex-wrap items-center justify-between gap-3 border-b border-neutral-800 bg-[#151515] px-4 py-3 sm:gap-4 sm:px-6 sm:py-4">
       <div className="min-w-0 flex-1 space-y-2">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#d4af37]">
+        <p className="text-[9px] font-semibold uppercase tracking-[0.25em] text-[#d4af37] sm:text-[10px]">
           SANFLIX MANAGEMENT
         </p>
 
@@ -41,12 +41,15 @@ export function AdminHeader() {
           {pageTitle}
         </h1>
 
-        <div className="flex items-center gap-2 text-xs text-neutral-500">
-          <Link href="/admin" className="transition hover:text-[#d4af37]">
+        <div className="flex min-w-0 items-center gap-2 text-[10px] text-neutral-500 sm:text-xs">
+          <Link
+            href="/admin"
+            className="shrink-0 transition hover:text-[#d4af37]"
+          >
             Admin
           </Link>
           <span>/</span>
-          <span className="text-neutral-300">{pageTitle}</span>
+          <span className="truncate text-neutral-300">{pageTitle}</span>
         </div>
       </div>
 
@@ -60,7 +63,7 @@ export function AdminHeader() {
           <p className="text-xs text-neutral-500">Admin Panel</p>
         </div>
 
-        <span className="rounded-full border border-[#8b6b22] bg-[#252015] px-2.5 py-1.5 text-[10px] font-semibold tracking-wider text-[#e0bd58] sm:px-3 sm:text-xs">
+        <span className="rounded-full border border-[#8b6b22] bg-[#252015] px-2.5 py-1.5 text-[9px] font-semibold tracking-wider text-[#e0bd58] sm:px-3 sm:text-xs">
           ADMIN
         </span>
       </div>
