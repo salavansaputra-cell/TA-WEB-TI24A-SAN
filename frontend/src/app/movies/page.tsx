@@ -47,6 +47,14 @@ export default function MoviesPage() {
     };
   }, []);
 
+  const genres = useMemo(() => {
+    const names = movies.flatMap((movie) =>
+      movie.genres?.map((genre) => genre.name) ?? [],
+    );
+
+    return ["Semua", ...Array.from(new Set(names)).sort()];
+  }, [movies]);
+
   return (
     <main className="flex min-h-screen flex-col bg-[#090909] text-white">
       <header className="border-b border-white/10 bg-black/80">
