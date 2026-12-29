@@ -1,3 +1,4 @@
+import MovieCard from "./movie-card";
 import type { Movie } from "@/lib/movies-api";
 
 type MovieGridProps = {
