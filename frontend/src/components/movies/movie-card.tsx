@@ -31,6 +31,12 @@ export default function MovieCard({ movie }: MovieCardProps) {
           )}
 
           <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent" />
+
+          {movie.ageRating && (
+            <span className="absolute right-3 top-3 rounded-md border border-[#d8ad55]/50 bg-black/80 px-3 py-1 text-xs font-bold text-[#d8ad55]">
+              {movie.ageRating}
+            </span>
+          )}
         </div>
 
         <div className="space-y-3 p-4">
