@@ -6,9 +6,11 @@ import Joi from 'joi';
 import databaseConfig from './config/database.config.js';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+
 import { PrismaModule } from './prisma/prisma.module.js';
 import { HealthModule } from './modules/health/health.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
+import { MoviesModule } from './modules/movies/movies.module.js';
 
 @Module({
   imports: [
@@ -29,9 +31,11 @@ import { AuthModule } from './modules/auth/auth.module.js';
         JWT_EXPIRES_IN: Joi.string().default('1d'),
       }).unknown(true),
     }),
+
     PrismaModule,
     HealthModule,
     AuthModule,
+    MoviesModule,
   ],
   controllers: [AppController],
   providers: [AppService],
