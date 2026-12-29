@@ -17,6 +17,8 @@ export async function apiFetch<T>(
     headers.set("Content-Type", "application/json");
   }
 
+  let token: string | null = null;
+
   const normalizedEndpoint = endpoint.startsWith("/")
     ? endpoint
     : `/${endpoint}`;
