@@ -9,7 +9,7 @@ type MovieCardProps = {
 export default function MovieCard({ movie }: MovieCardProps) {
   return (
     <article>
-      <p>Movie Card</p>
+      <h2>{movie.title}</h2>
     </article>
   );
 }
