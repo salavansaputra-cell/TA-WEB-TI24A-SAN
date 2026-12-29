@@ -10,6 +10,8 @@ export type Movie = {
   tmdbId: number | null;
   title: string;
   synopsis: string | null;
+  posterUrl: string | null;
+  backdropUrl: string | null;
 };
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
