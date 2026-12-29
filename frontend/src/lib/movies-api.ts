@@ -37,3 +37,7 @@ export async function getPopularMovies(page = 1): Promise<unknown> {
 
   return response.json() as Promise<unknown>;
 }
+
+export async function getMovies(): Promise<Movie[]> {
+  return apiFetch<Movie[]>("/movies");
+}
