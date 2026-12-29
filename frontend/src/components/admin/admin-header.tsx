@@ -1,10 +1,13 @@
 export function AdminHeader() {
   return (
     <header className="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-800 bg-[#151515] px-4 py-4 sm:px-6">
-      <div className="min-w-0 space-y-1">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#d4af37]">
-          SANFLIX MANAGEMENT
-        </p>
+      <div className="min-w-0 space-y-2">
+        <div className="flex items-center gap-2">
+          <span className="h-2 w-2 rounded-full bg-[#d4af37]" />
+          <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#d4af37]">
+            SANFLIX MANAGEMENT
+          </p>
+        </div>
 
         <h1 className="text-base font-bold tracking-wide text-white sm:text-lg">
           Panel Administrator
