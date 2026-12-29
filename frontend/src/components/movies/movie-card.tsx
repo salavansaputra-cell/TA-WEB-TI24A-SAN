@@ -50,6 +50,17 @@ export default function MovieCard({ movie }: MovieCardProps) {
         </div>
 
         <div className="space-y-3 p-4">
+          <div className="flex min-h-6 flex-wrap gap-2">
+            {movie.genres?.slice(0, 2).map((genre) => (
+              <span
+                key={genre.id}
+                className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] text-neutral-400"
+              >
+                {genre.name}
+              </span>
+            ))}
+          </div>
+
           <p className="text-xs text-neutral-500">{duration}</p>
         </div>
       </Link>
