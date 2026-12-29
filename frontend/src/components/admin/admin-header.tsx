@@ -1,6 +1,6 @@
 export function AdminHeader() {
   return (
-    <header className="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-800 bg-[#151515] px-4 py-4 sm:px-6">
+    <header className="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-800 bg-[#151515] px-5 py-4 sm:px-6">
       <div className="min-w-0 space-y-2">
         <div className="flex items-center gap-2">
           <span className="h-2 w-2 rounded-full bg-[#d4af37]" />
@@ -9,17 +9,17 @@ export function AdminHeader() {
           </p>
         </div>
 
-        <h1 className="text-base font-bold tracking-wide text-white sm:text-lg">
+        <h1 className="text-lg font-bold tracking-wide text-white">
           Panel Administrator
         </h1>
 
-        <p className="text-xs text-neutral-500">
+        <p className="text-xs leading-relaxed text-neutral-500">
           Sistem Manajemen Pemesanan Tiket Bioskop
         </p>
       </div>
 
-      <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-        <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#8b6b22] bg-[#252015] font-bold text-[#d4af37] sm:h-10 sm:w-10">
+      <div className="flex shrink-0 items-center gap-3">
+        <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#8b6b22] bg-[#252015] font-bold text-[#d4af37]">
           A
         </div>
 
@@ -28,7 +28,7 @@ export function AdminHeader() {
           <p className="text-xs text-neutral-500">Admin Panel</p>
         </div>
 
-        <span className="rounded-full border border-[#8b6b22] bg-[#252015] px-2.5 py-1.5 text-[10px] font-semibold tracking-wider text-[#e0bd58] sm:px-3 sm:text-xs">
+        <span className="rounded-full border border-[#8b6b22] bg-[#252015] px-3 py-1.5 text-xs font-semibold tracking-wider text-[#e0bd58]">
           ADMIN
         </span>
       </div>
