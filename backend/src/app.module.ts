@@ -12,6 +12,7 @@ import { HealthModule } from './modules/health/health.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
 import { MoviesModule } from './modules/movies/movies.module.js';
 import { GenresModule } from './modules/genres/genres.module.js';
+import { CinemasModule } from './modules/cinemas/cinemas.module.js';
 
 @Module({
   imports: [
@@ -38,9 +39,11 @@ import { GenresModule } from './modules/genres/genres.module.js';
     AuthModule,
     MoviesModule,
     GenresModule,
+    CinemasModule,
   ],
   controllers: [AppController],
   providers: [AppService],
 })
 export class AppModule {}
+
 
