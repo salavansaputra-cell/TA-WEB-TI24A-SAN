@@ -17,23 +17,20 @@ export async function apiFetch<T>(
     headers.set("Content-Type", "application/json");
   }
 
-  let token: string | null = null;
-
+  // Ambil JWT hanya ketika request berjalan di browser.
   if (typeof window !== "undefined") {
-    token = window.localStorage.getItem("sanflix_token");
-  }
+    const token = window.localStorage.getItem("sanflix_token");
 
-  if (token && !headers.has("Authorization")) {
-    headers.set("Authorization", `Bearer ${token}`);
+    if (token && !headers.has("Authorization")) {
+      headers.set("Authorization", `Bearer ${token}`);
+    }
   }
 
   const normalizedEndpoint = endpoint.startsWith("/")
     ? endpoint
     : `/${endpoint}`;
 
-  const requestUrl = `${API_BASE_URL}${normalizedEndpoint}`;
-
-  const response = await fetch(requestUrl, {
+  const response = await fetch(`${API_BASE_URL}${normalizedEndpoint}`, {
     ...options,
     headers,
     credentials: "include",
@@ -45,13 +42,14 @@ export async function apiFetch<T>(
 
     try {
       const result = await response.json();
+
       if (result.message) {
         message = Array.isArray(result.message)
           ? result.message.join(", ")
           : result.message;
       }
     } catch {
-      // Gunakan pesan default jika response bukan JSON.
+      // Pertahankan pesan default jika respons bukan JSON.
     }
 
     throw new Error(message);
@@ -80,6 +78,7 @@ export function getAuthToken(): string | null {
 
 export function removeAuthToken(): void {
   if (typeof window !== "undefined") {
+    window.localStorage.removeItem("sanflix_token");
   }
 }
 
