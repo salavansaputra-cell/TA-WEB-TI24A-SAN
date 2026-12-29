@@ -23,15 +23,12 @@ export async function apiFetch<T>(
 
   const requestUrl = `${API_BASE_URL}${normalizedEndpoint}`;
 
-  const response = await fetch(
-    `${API_BASE_URL}${normalizedEndpoint}`,
-    {
-      ...options,
-      headers,
-      credentials: "include",
-      cache: "no-store",
-    },
-  );
+  const response = await fetch(requestUrl, {
+    ...options,
+    headers,
+    credentials: "include",
+    cache: "no-store",
+  });
 
   if (!response.ok) {
     let message = `Permintaan gagal (${response.status})`;
