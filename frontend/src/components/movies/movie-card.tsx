@@ -37,13 +37,19 @@ export default function MovieCard({ movie }: MovieCardProps) {
               {movie.ageRating}
             </span>
           )}
+
+          <div className="absolute bottom-0 left-0 right-0 p-4">
+            <p className="text-xs font-bold tracking-widest text-[#d8ad55]">
+              SANFLIX MOVIE
+            </p>
+
+            <h2 className="mt-2 line-clamp-2 text-lg font-black text-white">
+              {movie.title}
+            </h2>
+          </div>
         </div>
 
         <div className="space-y-3 p-4">
-          <h2 className="text-lg font-bold text-white">
-            {movie.title}
-          </h2>
-
           <p className="text-xs text-neutral-500">{duration}</p>
         </div>
       </Link>
