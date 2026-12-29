@@ -33,7 +33,7 @@ const quickMenus: QuickMenuItem[] = [
 export default function AdminDashboardPage() {
   return (
     <section className="w-full space-y-8">
-      <div className="space-y-2">
+      <header className="space-y-2 border-b border-neutral-800 pb-6">
         <p className="text-xs font-semibold tracking-[0.2em] text-[#d4af37] sm:text-sm">
           OVERVIEW
         </p>
@@ -41,7 +41,7 @@ export default function AdminDashboardPage() {
         <p className="max-w-2xl text-sm leading-6 text-neutral-400">
           Ringkasan pengelolaan sistem pemesanan tiket SANFLIX.
         </p>
-      </div>
+      </header>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {summary.map((item) => (
