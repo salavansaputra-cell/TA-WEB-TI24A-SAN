@@ -21,6 +21,8 @@ export async function apiFetch<T>(
     ? endpoint
     : `/${endpoint}`;
 
+  const requestUrl = `${API_BASE_URL}${normalizedEndpoint}`;
+
   const response = await fetch(
     `${API_BASE_URL}${normalizedEndpoint}`,
     {
