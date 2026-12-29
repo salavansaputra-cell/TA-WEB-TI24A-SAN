@@ -18,7 +18,7 @@ export function AdminHeader() {
         </p>
       </div>
 
-      <div className="flex shrink-0 items-center gap-3">
+      <div className="flex shrink-0 items-center gap-3 rounded-xl border border-white/5 bg-[#101010] p-2">
         <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#8b6b22] bg-[#252015] font-bold text-[#d4af37]">
           A
         </div>
