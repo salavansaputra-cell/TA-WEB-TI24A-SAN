@@ -39,5 +39,11 @@ export async function getPopularMovies(page = 1): Promise<unknown> {
 }
 
 export async function getMovies(): Promise<Movie[]> {
-  return apiFetch<Movie[]>("/movies");
+  const result = await apiFetch<Movie[]>("/movies");
+
+  if (!Array.isArray(result)) {
+    throw new Error("Format data katalog film tidak valid.");
+  }
+
+  return result;
 }
