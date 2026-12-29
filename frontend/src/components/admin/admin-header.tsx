@@ -33,7 +33,7 @@ export function AdminHeader() {
   return (
     <header
       aria-label="Header administrator SANFLIX"
-      className="sticky top-0 z-20 flex w-full flex-col justify-between gap-3 border-b border-neutral-800 bg-[#151515]/95 px-4 py-3 backdrop-blur sm:flex-row sm:items-center sm:px-6 sm:py-4"
+      className="sticky top-0 z-20 flex w-full flex-col justify-between gap-3 border-b border-neutral-800 bg-[#151515]/95 px-4 py-3 shadow-lg shadow-black/10 backdrop-blur sm:flex-row sm:items-center sm:px-6 sm:py-4"
     >
       <div className="min-w-0 flex-1 space-y-2">
         <p className="text-[9px] font-semibold uppercase tracking-[0.25em] text-[#d4af37] sm:text-[10px]">
