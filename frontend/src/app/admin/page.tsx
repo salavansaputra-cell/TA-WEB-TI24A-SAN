@@ -89,7 +89,7 @@ export default function AdminDashboardPage() {
                 key={menu.href}
                 href={menu.href}
                 aria-label={menu.label}
-                className="flex items-center gap-3 rounded-xl border border-neutral-800 bg-[#151515] p-4 transition duration-300 hover:border-[#8b6b22] hover:bg-[#1b1b1b]"
+                className="flex items-center gap-3 rounded-xl border border-neutral-800 bg-[#151515] p-4 transition duration-300 hover:border-[#8b6b22] hover:bg-[#1b1b1b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af37] focus-visible:ring-offset-2 focus-visible:ring-offset-[#090909]"
               >
                 <span
                   aria-hidden="true"
@@ -110,7 +110,7 @@ export default function AdminDashboardPage() {
       </section>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border border-neutral-800 bg-[#151515] p-5">
+        <section className="rounded-xl border border-neutral-800 bg-[#151515] p-5">
           <p className="text-xs font-semibold tracking-widest text-[#d4af37]">
             INFORMASI SISTEM
           </p>
@@ -131,9 +131,9 @@ export default function AdminDashboardPage() {
               Integrasi backend menunggu kesepakatan API.
             </p>
           </div>
-        </div>
+        </section>
 
-        <div className="rounded-xl border border-neutral-800 bg-[#151515] p-5">
+        <section className="rounded-xl border border-neutral-800 bg-[#151515] p-5">
           <p className="text-xs font-semibold tracking-widest text-[#d4af37]">
             AKTIVITAS TERBARU
           </p>
@@ -154,7 +154,7 @@ export default function AdminDashboardPage() {
               Menunggu integrasi data aktivitas dari backend.
             </p>
           </div>
-        </div>
+        </section>
       </div>
     </section>
   );
