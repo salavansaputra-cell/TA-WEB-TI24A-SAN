@@ -67,7 +67,10 @@ export function AdminHeader() {
       </div>
 
       <div className="flex w-fit shrink-0 items-center gap-2 rounded-xl border border-[#8b6b22]/20 bg-[#101010] p-2 sm:gap-3">
-        <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#8b6b22] bg-[#252015] font-bold text-[#d4af37] sm:h-10 sm:w-10">
+        <div
+          aria-label="Avatar administrator"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-[#8b6b22] bg-[#252015] font-bold text-[#d4af37] sm:h-10 sm:w-10"
+        >
           A
         </div>
 
