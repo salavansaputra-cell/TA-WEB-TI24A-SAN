@@ -25,9 +25,7 @@ export default function MovieGrid({ movies }: MovieGridProps) {
   return (
     <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 xl:gap-6">
       {movies.map((movie) => (
-        <div key={movie.id}>
-          {movie.title}
-        </div>
+        <MovieCard movie={movie} />
       ))}
     </div>
   );
