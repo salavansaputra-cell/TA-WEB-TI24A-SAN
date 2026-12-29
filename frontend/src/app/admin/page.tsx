@@ -89,20 +89,20 @@ export default function AdminDashboardPage() {
                 key={menu.href}
                 href={menu.href}
                 aria-label={menu.label}
-                className="group flex items-center gap-3 rounded-xl border border-neutral-800 bg-[#151515] p-4 transition duration-300 hover:-translate-y-1 hover:border-[#8b6b22] hover:bg-[#1b1b1b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af37] focus-visible:ring-offset-2 focus-visible:ring-offset-[#090909]"
+                className="group flex min-w-0 items-center gap-3 rounded-xl border border-neutral-800 bg-[#151515] p-4 transition duration-300 hover:-translate-y-1 hover:border-[#8b6b22] hover:bg-[#1b1b1b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af37] focus-visible:ring-offset-2 focus-visible:ring-offset-[#090909]"
               >
                 <span
                   aria-hidden="true"
-                  className="flex h-8 w-8 items-center justify-center rounded-md bg-[#252015] text-xs font-bold text-[#d4af37] transition-colors group-hover:bg-[#352b17]"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#252015] text-xs font-bold text-[#d4af37] transition-colors group-hover:bg-[#352b17]"
                 >
                   {menu.icon}
                 </span>
-                <span className="text-sm font-medium text-neutral-200">
+                <span className="min-w-0 text-sm font-medium text-neutral-200">
                   {menu.label}
                 </span>
                 <span
                   aria-hidden="true"
-                  className="ml-auto text-neutral-500 transition-transform group-hover:translate-x-1"
+                  className="ml-auto shrink-0 text-neutral-500 transition-transform group-hover:translate-x-1"
                 >
                   {">"}
                 </span>
