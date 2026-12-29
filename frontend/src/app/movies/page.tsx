@@ -106,6 +106,18 @@ export default function MoviesPage() {
             Temukan film favoritmu dan nikmati pengalaman menonton
             yang lebih berkesan bersama SANFLIX.
           </p>
+
+          <div className="mt-8 flex flex-wrap gap-4 text-xs font-semibold text-neutral-300">
+            <span className="border-l-2 border-[#d8ad55] pl-3">
+              FILM PILIHAN
+            </span>
+            <span className="border-l-2 border-[#d8ad55] pl-3">
+              KUALITAS TERBAIK
+            </span>
+            <span className="border-l-2 border-[#d8ad55] pl-3">
+              PENGALAMAN PREMIUM
+            </span>
+          </div>
         </div>
       </section>
 
@@ -129,9 +141,36 @@ export default function MoviesPage() {
             {movies.length} film tersedia
           </p>
         </div>
+
+        <div className="mb-8 space-y-5">
+          <input
+            type="search"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder="Cari judul film..."
+            className="w-full rounded-xl border border-white/10 bg-[#151515] px-5 py-4 text-sm text-white outline-none transition placeholder:text-neutral-600 focus:border-[#d8ad55]"
+          />
+
+          <div className="flex flex-wrap gap-2">
+            {genres.map((genre) => (
+              <button
+                key={genre}
+                type="button"
+                onClick={() => setSelectedGenre(genre)}
+                className={`rounded-full border px-4 py-2 text-xs font-semibold transition ${
+                  selectedGenre === genre
+                    ? "border-[#d8ad55] bg-[#d8ad55] text-black"
+                    : "border-white/10 bg-[#151515] text-neutral-400 hover:border-[#d8ad55]/50 hover:text-[#d8ad55]"
+                }`}
+              >
+                {genre}
+              </button>
+            ))}
+          </div>
+        </div>
       </section>
 
-      <footer className="border-t border-white/10 px-6 py-6 text-center text-xs text-gray-500">
+      <footer className="border-t border-white/10 px-5 py-7 text-center text-xs text-neutral-500">
         Copyright 2026 SANFLIX. All Rights Reserved.
       </footer>
     </main>
