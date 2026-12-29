@@ -12,12 +12,12 @@ export default function MovieCard({ movie }: MovieCardProps) {
     : "Durasi belum tersedia";
 
   return (
-    <article className="rounded-2xl bg-[#111111] p-4">
-      <h2 className="text-lg font-bold text-white">
+    <article className="overflow-hidden rounded-2xl border border-white/10 bg-[#111111]">
+      <h2 className="p-4 text-lg font-bold text-white">
         {movie.title}
       </h2>
 
-      <p className="mt-3 text-xs text-neutral-500">
+      <p className="px-4 pb-4 text-xs text-neutral-500">
         {duration}
       </p>
     </article>
