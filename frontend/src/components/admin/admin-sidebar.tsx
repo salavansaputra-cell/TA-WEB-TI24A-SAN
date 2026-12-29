@@ -89,11 +89,12 @@ export function AdminSidebar() {
       </nav>
 
       <div className="mt-5 border-t border-white/10 pt-4 sm:mt-8 sm:pt-5">
-        <div className="flex items-center gap-3 rounded-lg bg-[#181818] p-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#d4af37] font-bold text-black">
+        <div className="flex items-center gap-3 rounded-xl border border-white/5 bg-[#181818] p-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#d4af37]/50 bg-[#252015] text-sm font-bold text-[#d4af37]">
             A
           </div>
-          <div className="min-w-0">
+
+          <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-semibold text-white">
               Administrator
             </p>
@@ -101,6 +102,10 @@ export function AdminSidebar() {
               SANFLIX Management
             </p>
           </div>
+
+          <span className="rounded-md border border-[#8b6b22]/40 bg-[#252015] px-2 py-1 text-[9px] font-bold tracking-wider text-[#d4af37]">
+            ADMIN
+          </span>
         </div>
       </div>
     </aside>
