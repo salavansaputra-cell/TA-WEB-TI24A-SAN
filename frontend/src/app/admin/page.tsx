@@ -146,7 +146,11 @@ export default function AdminDashboardPage() {
           <h3 className="mt-2 text-lg font-semibold text-white">
             Riwayat Aktivitas
           </h3>
-          <div className="mt-5 flex min-h-32 flex-col items-center justify-center rounded-lg border border-dashed border-neutral-800 p-5 text-center">
+          <div
+            role="status"
+            aria-live="polite"
+            className="mt-5 flex min-h-32 flex-col items-center justify-center rounded-lg border border-dashed border-neutral-800 p-5 text-center"
+          >
             <span
               aria-hidden="true"
               className="text-2xl font-bold text-neutral-600"
@@ -157,7 +161,8 @@ export default function AdminDashboardPage() {
               Belum ada aktivitas yang ditampilkan.
             </p>
             <p className="mt-1 text-xs leading-5 text-neutral-600">
-              Menunggu integrasi data aktivitas dari backend.
+              Riwayat aktivitas akan ditampilkan setelah sumber data backend
+              tersedia.
             </p>
           </div>
         </article>
