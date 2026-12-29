@@ -1,6 +1,13 @@
 ﻿import Link from "next/link";
 
-const summary = [
+type SummaryItem = {
+  label: string;
+  value: string;
+  icon: string;
+  color: string;
+};
+
+const summary: SummaryItem[] = [
   { label: "Total Film", value: "-", icon: "FL", color: "text-[#d4af37]" },
   { label: "Bioskop", value: "-", icon: "BK", color: "text-red-500" },
   { label: "Jadwal Tayang", value: "-", icon: "JT", color: "text-[#d4af37]" },
@@ -38,9 +45,13 @@ export default function AdminDashboardPage() {
           >
             <div className="flex items-center justify-between gap-2">
               <p className="text-sm text-neutral-400">{item.label}</p>
-              <span className={`text-sm font-bold ${item.color}`}>{item.icon}</span>
+              <span className={`text-sm font-bold ${item.color}`}>
+                {item.icon}
+              </span>
             </div>
-            <p className="mt-4 text-3xl font-bold text-[#e0bd58]">{item.value}</p>
+            <p className="mt-4 text-3xl font-bold text-[#e0bd58]">
+              {item.value}
+            </p>
             <p className="mt-2 text-xs text-neutral-600">
               Menunggu integrasi API
             </p>
