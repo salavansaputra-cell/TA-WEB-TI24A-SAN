@@ -6,7 +6,7 @@ type MovieCardProps = {
   movie: Movie;
 };
 
-export default function MovieCard() {
+export default function MovieCard({ movie }: MovieCardProps) {
   return (
     <article>
       <p>Movie Card</p>
