@@ -55,15 +55,34 @@ export default function MoviesPage() {
     return ["Semua", ...Array.from(new Set(names)).sort()];
   }, [movies]);
 
+  const filteredMovies = useMemo(() => {
+    return movies.filter((movie) => {
+      const matchesSearch = movie.title
+        .toLowerCase()
+        .includes(search.toLowerCase());
+
+      const matchesGenre =
+        selectedGenre === "Semua" ||
+        movie.genres?.some(
+          (genre) => genre.name === selectedGenre,
+        );
+
+      return matchesSearch && matchesGenre;
+    });
+  }, [movies, search, selectedGenre]);
+
   return (
-    <main className="flex min-h-screen flex-col bg-[#090909] text-white">
-      <header className="border-b border-white/10 bg-black/80">
-        <nav className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-5">
+    <main className="min-h-screen bg-[#090909] text-white">
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-black/90 backdrop-blur-xl">
+        <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
           <Link href="/" className="text-2xl font-black tracking-[0.2em]">
             <span className="text-[#d8ad55]">SAN</span>FLIX
           </Link>
 
-          <Link href="/" className="text-sm text-gray-300 transition hover:text-[#d8ad55]">
+          <Link
+            href="/"
+            className="text-sm font-semibold text-neutral-300 transition hover:text-[#d8ad55]"
+          >
             Kembali ke Beranda
           </Link>
         </nav>
