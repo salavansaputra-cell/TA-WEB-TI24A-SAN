@@ -75,7 +75,7 @@ export function getAuthToken(): string | null {
     return null;
   }
 
-  return null;
+  return window.localStorage.getItem("sanflix_token");
 }
 
 export { API_BASE_URL };
