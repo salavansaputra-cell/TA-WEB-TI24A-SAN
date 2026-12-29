@@ -12,7 +12,7 @@ export default function MovieCard({ movie }: MovieCardProps) {
     : "Durasi belum tersedia";
 
   return (
-    <article className="overflow-hidden rounded-2xl border border-white/10 bg-[#111111]">
+    <article className="group overflow-hidden rounded-2xl border border-white/10 bg-[#111111] transition duration-300 hover:-translate-y-2 hover:border-[#d8ad55]/60 hover:shadow-[0_15px_45px_rgba(216,173,85,0.12)]">
       <Link href={`/movies/${movie.id}`} className="block">
         <div className="relative aspect-[2/3] overflow-hidden bg-[#1b1b1b]">
           {movie.posterUrl ? (
@@ -22,7 +22,7 @@ export default function MovieCard({ movie }: MovieCardProps) {
               fill
               unoptimized
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-              className="object-cover"
+              className="object-cover transition duration-500 group-hover:scale-105"
             />
           ) : (
             <div className="flex h-full items-center justify-center px-5 text-center text-sm text-neutral-500">
@@ -68,7 +68,7 @@ export default function MovieCard({ movie }: MovieCardProps) {
               Lihat detail
             </span>
 
-            <span className="text-lg text-[#d8ad55]">
+            <span className="text-lg text-[#d8ad55] transition group-hover:translate-x-1">
               →
             </span>
           </div>
