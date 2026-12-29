@@ -14,10 +14,16 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
           <div className="mx-auto w-full max-w-7xl">{children}</div>
         </main>
 
-        <footer className="border-t border-neutral-800 bg-[#101010] px-4 py-5 text-center sm:px-6">
-          <p className="text-xs leading-relaxed text-neutral-500">
-            Copyright 2026 SANFLIX. Sistem Manajemen Pemesanan Tiket Bioskop.
-          </p>
+        <footer className="border-t border-neutral-800 bg-[#101010] px-4 py-5 sm:px-6">
+          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 sm:flex-row">
+            <p className="text-sm font-bold tracking-wider text-[#d4af37]">
+              SANFLIX
+            </p>
+
+            <p className="text-center text-xs text-neutral-500 sm:text-right">
+              Copyright 2026 SANFLIX. Sistem Manajemen Pemesanan Tiket Bioskop.
+            </p>
+          </div>
         </footer>
       </div>
     </div>
