@@ -13,6 +13,7 @@ export type Movie = {
   posterUrl: string | null;
   backdropUrl: string | null;
   duration: number;
+  releaseDate: string | null;
 };
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
