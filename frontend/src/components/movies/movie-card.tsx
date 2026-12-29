@@ -62,6 +62,16 @@ export default function MovieCard({ movie }: MovieCardProps) {
           </div>
 
           <p className="text-xs text-neutral-500">{duration}</p>
+
+          <div className="flex items-center justify-between border-t border-white/10 pt-3">
+            <span className="text-xs font-semibold text-neutral-400">
+              Lihat detail
+            </span>
+
+            <span className="text-lg text-[#d8ad55]">
+              →
+            </span>
+          </div>
         </div>
       </Link>
     </article>
