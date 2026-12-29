@@ -33,7 +33,7 @@ export function AdminHeader() {
   return (
     <header
       aria-label="Header administrator SANFLIX"
-      className="sticky top-0 z-20 flex w-full flex-wrap items-center justify-between gap-3 border-b border-neutral-800 bg-[#151515]/95 px-4 py-3 backdrop-blur sm:gap-4 sm:px-6 sm:py-4"
+      className="sticky top-0 z-20 flex w-full flex-col justify-between gap-3 border-b border-neutral-800 bg-[#151515]/95 px-4 py-3 backdrop-blur sm:flex-row sm:items-center sm:px-6 sm:py-4"
     >
       <div className="min-w-0 flex-1 space-y-2">
         <p className="text-[9px] font-semibold uppercase tracking-[0.25em] text-[#d4af37] sm:text-[10px]">
@@ -66,11 +66,8 @@ export function AdminHeader() {
         </nav>
       </div>
 
-      <div className="flex shrink-0 items-center gap-2 rounded-xl border border-[#8b6b22]/20 bg-[#101010] p-2 sm:gap-3">
-        <div
-          aria-label="Avatar administrator"
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-[#8b6b22] bg-[#252015] font-bold text-[#d4af37] sm:h-10 sm:w-10"
-        >
+      <div className="flex w-fit shrink-0 items-center gap-2 rounded-xl border border-[#8b6b22]/20 bg-[#101010] p-2 sm:gap-3">
+        <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#8b6b22] bg-[#252015] font-bold text-[#d4af37] sm:h-10 sm:w-10">
           A
         </div>
 
