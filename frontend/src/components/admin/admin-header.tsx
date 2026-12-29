@@ -1,15 +1,15 @@
 export function AdminHeader() {
   return (
-    <header className="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-800 bg-[#151515] px-5 py-4 sm:px-6">
-      <div className="min-w-0 space-y-2">
+    <header className="flex w-full flex-wrap items-center justify-between gap-3 border-b border-neutral-800 bg-[#151515] px-4 py-4 sm:gap-4 sm:px-6">
+      <div className="min-w-0 flex-1 space-y-2">
         <div className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-[#d4af37]" />
-          <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#d4af37]">
+          <span className="h-2 w-2 shrink-0 rounded-full bg-[#d4af37]" />
+          <p className="truncate text-[10px] font-semibold uppercase tracking-[0.25em] text-[#d4af37]">
             SANFLIX MANAGEMENT
           </p>
         </div>
 
-        <h1 className="text-lg font-bold tracking-wide text-white">
+        <h1 className="truncate text-base font-bold tracking-wide text-white sm:text-lg">
           Panel Administrator
         </h1>
 
@@ -18,8 +18,8 @@ export function AdminHeader() {
         </p>
       </div>
 
-      <div className="flex shrink-0 items-center gap-3 rounded-xl border border-white/5 bg-[#101010] p-2">
-        <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#8b6b22] bg-[#252015] font-bold text-[#d4af37]">
+      <div className="flex shrink-0 items-center gap-2 rounded-xl border border-white/5 bg-[#101010] p-2 sm:gap-3">
+        <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[#8b6b22] bg-[#252015] font-bold text-[#d4af37] sm:h-10 sm:w-10">
           A
         </div>
 
@@ -28,7 +28,7 @@ export function AdminHeader() {
           <p className="text-xs text-neutral-500">Admin Panel</p>
         </div>
 
-        <span className="rounded-full border border-[#8b6b22] bg-[#252015] px-3 py-1.5 text-xs font-semibold tracking-wider text-[#e0bd58]">
+        <span className="rounded-full border border-[#8b6b22] bg-[#252015] px-2.5 py-1.5 text-[10px] font-semibold tracking-wider text-[#e0bd58] sm:px-3 sm:text-xs">
           ADMIN
         </span>
       </div>
