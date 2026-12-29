@@ -1,10 +1,14 @@
+
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+
 import { AppModule } from './app.module.js';
 import { appConfig } from './config/app.config.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+  const configService = app.get(ConfigService);
 
   app.setGlobalPrefix('api');
 
@@ -16,10 +20,12 @@ async function bootstrap() {
     }),
   );
 
-  await app.listen(appConfig.port);
+  const port = configService.get<number>('PORT', 4000);
+
+  await app.listen(port);
 
   console.log(
-    `${appConfig.name} berjalan di http://localhost:${appConfig.port}/api`,
+    `${appConfig.name} berjalan di http://localhost:${port}/api`,
   );
 }
 
