@@ -6,6 +6,8 @@ import MovieGrid from "@/components/movies/movie-grid";
 import { getMovies, type Movie } from "@/lib/movies-api";
 
 export default function MoviesPage() {
+  const [movies, setMovies] = useState<Movie[]>([]);
+
   return (
     <main className="flex min-h-screen flex-col bg-[#090909] text-white">
       <header className="border-b border-white/10 bg-black/80">
