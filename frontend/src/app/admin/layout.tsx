@@ -10,7 +10,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
       <div className="flex min-w-0 flex-1 flex-col">
         <AdminHeader />
 
-        <main className="min-w-0 flex-1 overflow-x-hidden bg-[#090909] p-5 sm:p-6 md:p-8">
+        <main className="min-w-0 flex-1 overflow-x-hidden bg-[#090909] p-4 sm:p-6 lg:p-8">
           <div className="mx-auto w-full max-w-[1600px]">{children}</div>
         </main>
 
