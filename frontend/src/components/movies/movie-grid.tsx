@@ -14,6 +14,10 @@ export default function MovieGrid({ movies }: MovieGridProps) {
         <h2 className="text-xl font-bold text-white">
           Film Tidak Ditemukan
         </h2>
+
+        <p className="mt-3 text-sm text-neutral-400">
+          Belum ada film yang sesuai dengan pencarianmu.
+        </p>
       </div>
     );
   }
