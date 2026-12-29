@@ -31,7 +31,7 @@ export function AdminHeader() {
     : "Panel Administrator";
 
   return (
-    <header className="flex w-full flex-wrap items-center justify-between gap-3 border-b border-neutral-800 bg-[#151515] px-4 py-3 sm:gap-4 sm:px-6 sm:py-4">
+    <header className="sticky top-0 z-20 flex w-full flex-wrap items-center justify-between gap-3 border-b border-neutral-800 bg-[#151515]/95 px-4 py-3 backdrop-blur sm:gap-4 sm:px-6 sm:py-4">
       <div className="min-w-0 flex-1 space-y-2">
         <p className="text-[9px] font-semibold uppercase tracking-[0.25em] text-[#d4af37] sm:text-[10px]">
           SANFLIX MANAGEMENT
