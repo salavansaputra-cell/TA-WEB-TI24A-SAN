@@ -19,25 +19,6 @@ export type Movie = {
   genres: Genre[];
 };
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
-
-export async function getPopularMovies(page = 1): Promise<unknown> {
-  if (!API_BASE_URL) {
-    throw new Error("NEXT_PUBLIC_API_URL belum dikonfigurasi.");
-  }
-
-  const response = await fetch(
-    `${API_BASE_URL}/movies/popular?page=${page}`,
-    { cache: "no-store" }
-  );
-
-  if (!response.ok) {
-    throw new Error(`Gagal memuat katalog film (${response.status}).`);
-  }
-
-  return response.json() as Promise<unknown>;
-}
-
 export async function getMovies(): Promise<Movie[]> {
   const result = await apiFetch<Movie[]>("/movies");
 
@@ -49,5 +30,9 @@ export async function getMovies(): Promise<Movie[]> {
 }
 
 export async function getMovieById(id: string): Promise<Movie> {
-  return apiFetch<Movie>(`/movies/${id}`);
+  if (!id.trim()) {
+    throw new Error("ID film tidak valid.");
+  }
+
+  return apiFetch<Movie>(`/movies/${encodeURIComponent(id)}`);
 }
