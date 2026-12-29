@@ -1,4 +1,6 @@
-﻿import Link from "next/link";
+﻿"use client";
+
+import Link from "next/link";
 
 export default function MoviesPage() {
   return (
@@ -8,6 +10,7 @@ export default function MoviesPage() {
           <Link href="/" className="text-2xl font-black tracking-[0.2em]">
             <span className="text-[#d8ad55]">SAN</span>FLIX
           </Link>
+
           <Link href="/" className="text-sm text-gray-300 transition hover:text-[#d8ad55]">
             Kembali ke Beranda
           </Link>
@@ -19,13 +22,16 @@ export default function MoviesPage() {
           <p className="text-xs font-bold tracking-[0.4em] text-[#d8ad55]">
             SANFLIX CINEMA
           </p>
+
           <h1 className="mt-5 text-4xl font-black sm:text-5xl">
             KATALOG <span className="text-[#d8ad55]">FILM</span>
           </h1>
+
           <p className="mt-5 text-sm leading-7 text-neutral-400 sm:text-base">
             Katalog film SANFLIX sedang dipersiapkan. Daftar film dan informasi
             penayangan akan tersedia setelah integrasi backend pada Progress 2.
           </p>
+
           <Link
             href="/"
             className="mt-8 inline-flex rounded-lg border border-[#d8ad55] px-7 py-3 text-sm font-bold text-[#d8ad55] transition hover:bg-[#d8ad55] hover:text-black"
