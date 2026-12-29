@@ -70,4 +70,8 @@ export function saveAuthToken(token: string): void {
   }
 }
 
+export function getAuthToken(): string | null {
+  return null;
+}
+
 export { API_BASE_URL };
