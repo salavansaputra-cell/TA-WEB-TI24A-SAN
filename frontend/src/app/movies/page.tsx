@@ -109,27 +109,25 @@ export default function MoviesPage() {
         </div>
       </section>
 
-      <section className="flex flex-1 items-center justify-center px-6 py-20 text-center">
-        <div className="max-w-xl">
-          <p className="text-xs font-bold tracking-[0.4em] text-[#d8ad55]">
-            SANFLIX CINEMA
+      <section className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
+        <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="text-xs font-bold tracking-[0.3em] text-[#d8ad55]">
+              MOVIE COLLECTION
+            </p>
+
+            <h2 className="mt-3 text-3xl font-black sm:text-4xl">
+              KATALOG <span className="text-[#d8ad55]">FILM</span>
+            </h2>
+
+            <p className="mt-2 text-sm text-neutral-500">
+              Temukan film yang ingin kamu tonton.
+            </p>
+          </div>
+
+          <p className="text-sm text-neutral-400">
+            {movies.length} film tersedia
           </p>
-
-          <h1 className="mt-5 text-4xl font-black sm:text-5xl">
-            KATALOG <span className="text-[#d8ad55]">FILM</span>
-          </h1>
-
-          <p className="mt-5 text-sm leading-7 text-neutral-400 sm:text-base">
-            Katalog film SANFLIX sedang dipersiapkan. Daftar film dan informasi
-            penayangan akan tersedia setelah integrasi backend pada Progress 2.
-          </p>
-
-          <Link
-            href="/"
-            className="mt-8 inline-flex rounded-lg border border-[#d8ad55] px-7 py-3 text-sm font-bold text-[#d8ad55] transition hover:bg-[#d8ad55] hover:text-black"
-          >
-            KEMBALI KE BERANDA
-          </Link>
         </div>
       </section>
 
