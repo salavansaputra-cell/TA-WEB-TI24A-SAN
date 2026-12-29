@@ -50,7 +50,7 @@ export default function AdminDashboardPage() {
         {summary.map((item) => (
           <article
             key={item.label}
-            className="rounded-xl border border-neutral-800 border-t-2 border-t-[#8b6b22] bg-[#151515] p-5 transition duration-300 hover:bg-[#1b1b1b]"
+            className="rounded-xl border border-neutral-800 border-t-2 border-t-[#8b6b22] bg-[#151515] p-5 transition duration-300 hover:-translate-y-1 hover:bg-[#1b1b1b]"
           >
             <div className="flex items-center justify-between gap-2">
               <p className="text-sm text-neutral-400">{item.label}</p>
@@ -89,18 +89,21 @@ export default function AdminDashboardPage() {
                 key={menu.href}
                 href={menu.href}
                 aria-label={menu.label}
-                className="flex items-center gap-3 rounded-xl border border-neutral-800 bg-[#151515] p-4 transition duration-300 hover:border-[#8b6b22] hover:bg-[#1b1b1b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af37] focus-visible:ring-offset-2 focus-visible:ring-offset-[#090909]"
+                className="group flex items-center gap-3 rounded-xl border border-neutral-800 bg-[#151515] p-4 transition duration-300 hover:-translate-y-1 hover:border-[#8b6b22] hover:bg-[#1b1b1b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af37] focus-visible:ring-offset-2 focus-visible:ring-offset-[#090909]"
               >
                 <span
                   aria-hidden="true"
-                  className="flex h-8 w-8 items-center justify-center rounded-md bg-[#252015] text-xs font-bold text-[#d4af37]"
+                  className="flex h-8 w-8 items-center justify-center rounded-md bg-[#252015] text-xs font-bold text-[#d4af37] transition-colors group-hover:bg-[#352b17]"
                 >
                   {menu.icon}
                 </span>
                 <span className="text-sm font-medium text-neutral-200">
                   {menu.label}
                 </span>
-                <span aria-hidden="true" className="ml-auto text-neutral-500">
+                <span
+                  aria-hidden="true"
+                  className="ml-auto text-neutral-500 transition-transform group-hover:translate-x-1"
+                >
                   {">"}
                 </span>
               </Link>
