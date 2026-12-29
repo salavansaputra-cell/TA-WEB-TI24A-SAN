@@ -1,4 +1,23 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+
+const pageTitles: Record<string, string> = {
+  "/admin": "Dashboard",
+  "/admin/movies": "Manajemen Film",
+  "/admin/genres": "Manajemen Genre",
+  "/admin/cinemas": "Manajemen Bioskop",
+  "/admin/studios": "Manajemen Studio",
+  "/admin/seats": "Manajemen Kursi",
+  "/admin/showtimes": "Jadwal Tayang",
+  "/admin/bookings": "Data Pemesanan",
+  "/admin/users": "Data Pengguna",
+};
+
 export function AdminHeader() {
+  const pathname = usePathname();
+  const pageTitle = pageTitles[pathname] ?? "Panel Administrator";
+
   return (
     <header className="flex w-full flex-wrap items-center justify-between gap-3 border-b border-neutral-800 bg-[#151515] px-4 py-4 sm:gap-4 sm:px-6">
       <div className="min-w-0 flex-1 space-y-2">
@@ -10,7 +29,7 @@ export function AdminHeader() {
         </div>
 
         <h1 className="truncate text-base font-bold tracking-wide text-white sm:text-lg">
-          Panel Administrator
+          {pageTitle}
         </h1>
 
         <p className="text-xs leading-relaxed text-neutral-500">
