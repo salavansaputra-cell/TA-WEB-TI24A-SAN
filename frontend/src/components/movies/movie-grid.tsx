@@ -1,5 +1,7 @@
+import type { Movie } from "@/lib/movies-api";
+
 type MovieGridProps = {
-  movies: unknown[];
+  movies: Movie[];
 };
 
 export default function MovieGrid({ movies }: MovieGridProps) {
