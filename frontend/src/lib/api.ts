@@ -71,6 +71,10 @@ export function saveAuthToken(token: string): void {
 }
 
 export function getAuthToken(): string | null {
+  if (typeof window === "undefined") {
+    return null;
+  }
+
   return null;
 }
 
