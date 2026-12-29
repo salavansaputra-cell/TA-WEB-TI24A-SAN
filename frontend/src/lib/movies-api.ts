@@ -47,3 +47,7 @@ export async function getMovies(): Promise<Movie[]> {
 
   return result;
 }
+
+export async function getMovieById(id: string): Promise<Movie> {
+  return apiFetch<Movie>(`/movies/${id}`);
+}
