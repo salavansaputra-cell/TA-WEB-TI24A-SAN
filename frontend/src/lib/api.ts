@@ -23,6 +23,10 @@ export async function apiFetch<T>(
     token = window.localStorage.getItem("sanflix_token");
   }
 
+  if (token && !headers.has("Authorization")) {
+    headers.set("Authorization", `Bearer ${token}`);
+  }
+
   const normalizedEndpoint = endpoint.startsWith("/")
     ? endpoint
     : `/${endpoint}`;
