@@ -14,13 +14,15 @@ export default function MovieCard({ movie }: MovieCardProps) {
   return (
     <article className="overflow-hidden rounded-2xl border border-white/10 bg-[#111111]">
       <Link href={`/movies/${movie.id}`} className="block">
-        <h2 className="p-4 text-lg font-bold text-white">
-          {movie.title}
-        </h2>
+        <div className="relative aspect-[2/3] overflow-hidden bg-[#1b1b1b]">
+          <h2 className="absolute bottom-4 left-4 z-10 text-lg font-bold text-white">
+            {movie.title}
+          </h2>
+        </div>
 
-        <p className="px-4 pb-4 text-xs text-neutral-500">
-          {duration}
-        </p>
+        <div className="space-y-3 p-4">
+          <p className="text-xs text-neutral-500">{duration}</p>
+        </div>
       </Link>
     </article>
   );
