@@ -15,6 +15,7 @@ export type Movie = {
   duration: number;
   releaseDate: string | null;
   ageRating: string | null;
+  isActive: boolean;
 };
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
