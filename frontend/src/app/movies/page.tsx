@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import MovieGrid from "@/components/movies/movie-grid";
+import { getMovies, type Movie } from "@/lib/movies-api";
 
 export default function MoviesPage() {
   return (
