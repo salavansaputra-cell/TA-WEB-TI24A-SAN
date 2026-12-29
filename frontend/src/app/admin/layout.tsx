@@ -1,6 +1,13 @@
-﻿import type { ReactNode } from "react";
+﻿import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { AdminSidebar } from "@/components/admin/admin-sidebar";
 import { AdminHeader } from "@/components/admin/admin-header";
+
+export const metadata: Metadata = {
+  title: "Admin Panel | SANFLIX",
+  description:
+    "Panel administrator untuk mengelola sistem pemesanan tiket bioskop SANFLIX.",
+};
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
