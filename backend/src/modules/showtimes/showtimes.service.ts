@@ -7,6 +7,7 @@ import {
 
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { CreateSeatDto } from './dto/create-seat.dto.js';
+import { UpdateSeatDto } from './dto/update-seat.dto.js';
 
 @Injectable()
 export class SeatsService {
