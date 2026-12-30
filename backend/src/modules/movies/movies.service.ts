@@ -131,6 +131,32 @@ export class MoviesService {
     );
   }
 
+  // ==========================================
+  // TMDB: FILTER GENRE
+  // ==========================================
+
+  async discoverMovies(genre: string, page?: string) {
+    if (!genre || !/^\d+$/.test(genre)) {
+      throw new BadRequestException(
+        'ID genre TMDB tidak valid.',
+      );
+    }
+
+    const genreId = Number(genre);
+
+    if (!Number.isSafeInteger(genreId) || genreId <= 0) {
+      throw new BadRequestException(
+        'ID genre TMDB tidak valid.',
+      );
+    }
+
+    const pageNumber = this.normalizePage(page);
+
+    return this.requestTmdb(
+      `/discover/movie?include_adult=false&language=id-ID&page=${pageNumber}&region=ID&sort_by=popularity.desc&with_genres=${genreId}`,
+    );
+  }
+
 
   async findAll() {
     return this.prisma.movie.findMany({
