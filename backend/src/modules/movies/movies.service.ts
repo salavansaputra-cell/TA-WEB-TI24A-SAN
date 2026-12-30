@@ -177,6 +177,119 @@ export class MoviesService {
     );
   }
 
+  // ==========================================
+  // TMDB: DETAIL FILM
+  // ==========================================
+
+  async getTmdbMovie(id: string) {
+    if (!/^\d+$/.test(id)) {
+      throw new BadRequestException(
+        'ID film TMDB tidak valid.',
+      );
+    }
+
+    return this.requestTmdb<TmdbMovie>(
+      `/movie/${encodeURIComponent(id)}?language=id-ID&append_to_response=credits,videos`,
+    );
+  }
+
+  // ==========================================
+  // TMDB: SINKRONISASI KE DATABASE
+  // ==========================================
+
+  async syncTmdbMovie(id: string) {
+    if (!/^\d+$/.test(id)) {
+      throw new BadRequestException(
+        'ID film TMDB tidak valid.',
+      );
+    }
+
+    const movie = await this.getTmdbMovie(id);
+
+    if (!movie.id || !movie.title) {
+      throw new NotFoundException(
+        'Data film TMDB tidak ditemukan.',
+      );
+    }
+
+    // Genre TMDB disesuaikan dengan tabel Genre TA.
+    const genreRecords = await Promise.all(
+      (movie.genres ?? []).map((genre) =>
+        this.prisma.genre.upsert({
+          where: {
+            name: genre.name,
+          },
+          create: {
+            name: genre.name,
+          },
+          update: {},
+        }),
+      ),
+    );
+
+    const releaseDate =
+      movie.release_date &&
+      !Number.isNaN(Date.parse(movie.release_date))
+        ? new Date(movie.release_date)
+        : null;
+
+    const posterUrl = movie.poster_path
+      ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
+      : null;
+
+    const backdropUrl = movie.backdrop_path
+      ? `https://image.tmdb.org/t/p/w1280${movie.backdrop_path}`
+      : null;
+
+    const duration =
+      movie.runtime && movie.runtime > 0
+        ? movie.runtime
+        : 1;
+
+    const genreIds = genreRecords.map(
+      (genre) => ({ id: genre.id }),
+    );
+
+    const result = await this.prisma.movie.upsert({
+      where: {
+        tmdbId: movie.id,
+      },
+      create: {
+        tmdbId: movie.id,
+        title: movie.title,
+        synopsis:
+          movie.overview || 'Sinopsis belum tersedia.',
+        posterUrl,
+        backdropUrl,
+        duration,
+        releaseDate,
+        genres: {
+          connect: genreIds,
+        },
+      },
+      update: {
+        title: movie.title,
+        synopsis:
+          movie.overview || 'Sinopsis belum tersedia.',
+        posterUrl,
+        backdropUrl,
+        duration,
+        releaseDate,
+        genres: {
+          set: genreIds,
+        },
+      },
+      include: {
+        genres: true,
+      },
+    });
+
+    return {
+      message: 'Film berhasil disinkronkan ke SANFLIX.',
+      movie: result,
+    };
+  }
+
 
   async findAll() {
     return this.prisma.movie.findMany({
