@@ -1,7 +1,9 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 
 export function AdminGuard({ children }: { children: ReactNode }) {
-  return <>{children}</>;
+  const [authorized, setAuthorized] = useState(false);
+
+  return <>{authorized ? children : null}</>;
 }
