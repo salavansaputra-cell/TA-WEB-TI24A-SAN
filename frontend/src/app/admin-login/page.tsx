@@ -26,6 +26,13 @@ type AdminCheckResponse = {
 };
 
 export default function AdminLoginPage() {
+  const router = useRouter();
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#090909] text-white">
       <h1 className="text-3xl font-bold text-[#d4af37]">SANFLIX ADMIN LOGIN</h1>
