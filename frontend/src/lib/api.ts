@@ -62,12 +62,14 @@ export async function apiFetch<T>(
   return response.json() as Promise<T>;
 }
 
+// Menyimpan JWT setelah login.
 export function saveAuthToken(token: string): void {
   if (typeof window !== "undefined") {
     window.localStorage.setItem("sanflix_token", token);
   }
 }
 
+// Mengambil JWT dari localStorage.
 export function getAuthToken(): string | null {
   if (typeof window === "undefined") {
     return null;
@@ -76,10 +78,14 @@ export function getAuthToken(): string | null {
   return window.localStorage.getItem("sanflix_token");
 }
 
+// Menghapus JWT dari localStorage.
 export function removeAuthToken(): void {
   if (typeof window !== "undefined") {
     window.localStorage.removeItem("sanflix_token");
   }
 }
+
+// Alias untuk fungsi removeAuthToken.
+export const clearAuthToken = removeAuthToken;
 
 export { API_BASE_URL };
