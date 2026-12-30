@@ -1,4 +1,3 @@
-
 import {
   Body,
   Controller,
@@ -26,87 +25,76 @@ export class MoviesController {
   ) {}
 
   // TMDB: film populer
-@Get('popular')
-getPopular(@Query('page') page?: string) {
-  return this.moviesService.getPopular(page);
-}
+  @Get('popular')
+  getPopular(@Query('page') page?: string) {
+    return this.moviesService.getPopular(page);
+  }
 
-// TMDB: pencarian film
-@Get('search')
-searchMovies(
-  @Query('query') query: string,
-  @Query('page') page?: string,
-) {
-  return this.moviesService.searchMovies(query, page);
-}
+  // TMDB: pencarian film
+  @Get('search')
+  searchMovies(
+    @Query('query') query: string,
+    @Query('page') page?: string,
+  ) {
+    return this.moviesService.searchMovies(query, page);
+  }
 
-// TMDB: film berdasarkan genre
-@Get('discover')
-discoverMovies(
-  @Query('genre') genre: string,
-  @Query('page') page?: string,
-) {
-  return this.moviesService.discoverMovies(genre, page);
-}
-// TMDB: film sedang tayang
-@Get('now-playing')
-getNowPlaying() {
-  return this.moviesService.getNowPlaying();
-}
+  // TMDB: film berdasarkan genre
+  @Get('discover')
+  discoverMovies(
+    @Query('genre') genre: string,
+    @Query('page') page?: string,
+  ) {
+    return this.moviesService.discoverMovies(genre, page);
+  }
 
-// TMDB: film mendatang
-@Get('upcoming')
-getUpcoming() {
-  return this.moviesService.getUpcoming();
-}
+  // TMDB: film sedang tayang
+  @Get('now-playing')
+  getNowPlaying() {
+    return this.moviesService.getNowPlaying();
+  }
 
-// TMDB: detail film
-@Get('tmdb/:id')
-getTmdbMovie(@Param('id') id: string) {
-  return this.moviesService.getTmdbMovie(id);
-}
+  // TMDB: film mendatang
+  @Get('upcoming')
+  getUpcoming() {
+    return this.moviesService.getUpcoming();
+  }
 
-// TMDB: sinkronisasi film ke database (ADMIN)
-@UseGuards(JwtAuthGuard, RolesGuard)
-@Roles('ADMIN')
-@Post('sync-tmdb/:id')
-syncTmdbMovie(@Param('id') id: string) {
-  return this.moviesService.syncTmdbMovie(id);
-}
+  // TMDB: detail film
+  @Get('tmdb/:id')
+  getTmdbMovie(@Param('id') id: string) {
+    return this.moviesService.getTmdbMovie(id);
+  }
 
-// DATABASE: daftar film
-@Get()
-findAll() {
-  return this.moviesService.findAll();
-}
+  // TMDB: sinkronisasi film ke database (ADMIN)
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('ADMIN')
+  @Post('sync-tmdb/:id')
+  syncTmdbMovie(@Param('id') id: string) {
+    return this.moviesService.syncTmdbMovie(id);
+  }
 
-// DATABASE: detail film
-@Get(':id')
-findOne(@Param('id') id: string) {
-  return this.moviesService.findOne(id);
-}
-
+  // DATABASE: daftar film
   @Get()
   findAll() {
     return this.moviesService.findAll();
   }
 
+  // DATABASE: detail film
   @Get(':id')
-  findOne(
-    @Param('id') id: string,
-  ) {
+  findOne(@Param('id') id: string) {
     return this.moviesService.findOne(id);
   }
 
+  // DATABASE: tambah film (ADMIN)
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
   @Post()
-  create(
-    @Body() dto: CreateMovieDto,
-  ) {
+  create(@Body() dto: CreateMovieDto) {
     return this.moviesService.create(dto);
   }
 
+  // DATABASE: update film (ADMIN)
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
   @Patch(':id')
@@ -117,13 +105,11 @@ findOne(@Param('id') id: string) {
     return this.moviesService.update(id, dto);
   }
 
+  // DATABASE: nonaktifkan film (ADMIN)
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
   @Delete(':id')
-  remove(
-    @Param('id') id: string,
-  ) {
+  remove(@Param('id') id: string) {
     return this.moviesService.remove(id);
   }
-  
 }
