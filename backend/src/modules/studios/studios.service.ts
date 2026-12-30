@@ -1,8 +1,12 @@
 import {
+  BadRequestException,
+  ConflictException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
 
+import { CreateStudioDto } from './dto/create-studio.dto.js';
+import { UpdateStudioDto } from './dto/update-studio.dto.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
 
 @Injectable()
