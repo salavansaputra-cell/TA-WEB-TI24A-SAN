@@ -53,6 +53,19 @@ export default function AdminLoginPage() {
       }
 
       saveAuthToken(result.accessToken);
+
+      try {
+        const admin = await apiFetch<AdminCheckResponse>("/auth/admin-check");
+
+        if (admin.user.role !== "ADMIN") {
+          throw new Error("Akun ini tidak memiliki akses administrator.");
+        }
+      } catch {
+        clearAuthToken();
+        throw new Error(
+          "Akun berhasil login, tetapi tidak memiliki hak akses Admin.",
+        );
+      }
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Terjadi kesalahan saat login.",
