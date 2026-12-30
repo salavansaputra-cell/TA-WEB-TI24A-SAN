@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { clearAuthToken } from "@/lib/api";
 
 const pageTitles: Record<string, string> = {
   "/admin": "Dashboard",
