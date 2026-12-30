@@ -53,5 +53,19 @@ export function AdminGuard({ children }: { children: ReactNode }) {
     };
   }, [router]);
 
-  return <>{authorized ? children : null}</>;
+  if (!authorized) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-[#090909] px-4 text-white">
+        <div className="text-center">
+          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-neutral-700 border-t-[#d4af37]" />
+          <p className="mt-4 text-sm text-neutral-400">
+            Memeriksa akses administrator...
+          </p>
+          <p className="mt-2 text-xs text-neutral-600">SANFLIX MANAGEMENT</p>
+        </div>
+      </main>
+    );
+  }
+
+  return <>{children}</>;
 }
