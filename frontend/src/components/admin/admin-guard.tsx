@@ -26,7 +26,18 @@ export function AdminGuard({ children }: { children: ReactNode }) {
         return;
       }
 
-      await apiFetch<AdminCheckResponse>("/auth/admin-check");
+      try {
+        const result = await apiFetch<AdminCheckResponse>("/auth/admin-check");
+
+        if (result.user.role !== "ADMIN") {
+          router.replace("/admin-login");
+          return;
+        }
+
+        setAuthorized(true);
+      } catch {
+        router.replace("/admin-login");
+      }
     }
 
     verifyAdmin();
