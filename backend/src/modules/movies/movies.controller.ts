@@ -48,6 +48,43 @@ discoverMovies(
 ) {
   return this.moviesService.discoverMovies(genre, page);
 }
+// TMDB: film sedang tayang
+@Get('now-playing')
+getNowPlaying() {
+  return this.moviesService.getNowPlaying();
+}
+
+// TMDB: film mendatang
+@Get('upcoming')
+getUpcoming() {
+  return this.moviesService.getUpcoming();
+}
+
+// TMDB: detail film
+@Get('tmdb/:id')
+getTmdbMovie(@Param('id') id: string) {
+  return this.moviesService.getTmdbMovie(id);
+}
+
+// TMDB: sinkronisasi film ke database (ADMIN)
+@UseGuards(JwtAuthGuard, RolesGuard)
+@Roles('ADMIN')
+@Post('sync-tmdb/:id')
+syncTmdbMovie(@Param('id') id: string) {
+  return this.moviesService.syncTmdbMovie(id);
+}
+
+// DATABASE: daftar film
+@Get()
+findAll() {
+  return this.moviesService.findAll();
+}
+
+// DATABASE: detail film
+@Get(':id')
+findOne(@Param('id') id: string) {
+  return this.moviesService.findOne(id);
+}
 
   @Get()
   findAll() {
