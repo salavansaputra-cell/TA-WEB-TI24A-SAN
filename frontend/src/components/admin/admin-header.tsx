@@ -18,6 +18,7 @@ const pageTitles: Record<string, string> = {
 
 export function AdminHeader() {
   const pathname = usePathname();
+  const router = useRouter();
 
   const matchedPath = Object.keys(pageTitles)
     .filter(
@@ -30,6 +31,11 @@ export function AdminHeader() {
   const pageTitle = matchedPath
     ? pageTitles[matchedPath]
     : "Panel Administrator";
+
+  function handleLogout() {
+    clearAuthToken();
+    router.replace("/admin-login");
+  }
 
   return (
     <header
