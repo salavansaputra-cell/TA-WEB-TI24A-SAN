@@ -157,6 +157,26 @@ export class MoviesService {
     );
   }
 
+  // ==========================================
+  // TMDB: FILM SEDANG TAYANG
+  // ==========================================
+
+  async getNowPlaying() {
+    return this.requestTmdb(
+      '/movie/now_playing?language=id-ID&page=1&region=ID',
+    );
+  }
+
+  // ==========================================
+  // TMDB: FILM MENDATANG
+  // ==========================================
+
+  async getUpcoming() {
+    return this.requestTmdb(
+      '/movie/upcoming?language=id-ID&page=1&region=ID',
+    );
+  }
+
 
   async findAll() {
     return this.prisma.movie.findMany({
