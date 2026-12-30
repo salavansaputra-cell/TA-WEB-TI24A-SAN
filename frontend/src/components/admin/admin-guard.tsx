@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { getAuthToken } from "@/lib/api";
+import { apiFetch, getAuthToken } from "@/lib/api";
 
 type AdminCheckResponse = {
   message: string;
@@ -18,11 +18,18 @@ export function AdminGuard({ children }: { children: ReactNode }) {
   const [authorized, setAuthorized] = useState(false);
 
   useEffect(() => {
-    const token = getAuthToken();
+    async function verifyAdmin() {
+      const token = getAuthToken();
 
-    if (!token) {
-      router.replace("/admin-login");
+      if (!token) {
+        router.replace("/admin-login");
+        return;
+      }
+
+      await apiFetch<AdminCheckResponse>("/auth/admin-check");
     }
+
+    verifyAdmin();
   }, [router]);
 
   return <>{authorized ? children : null}</>;
