@@ -61,9 +61,11 @@ export function AdminHeader() {
           >
             Admin
           </Link>
+
           <span aria-hidden="true" className="text-neutral-700">
             /
           </span>
+
           <span
             aria-current="page"
             className="truncate font-medium text-[#e0bd58]"
@@ -89,6 +91,14 @@ export function AdminHeader() {
         <span className="rounded-full border border-[#8b6b22] bg-[#252015] px-2.5 py-1.5 text-[9px] font-semibold tracking-wider text-[#e0bd58] sm:px-3 sm:text-xs">
           ADMIN
         </span>
+
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="rounded-lg border border-red-900/50 bg-red-950/30 px-3 py-2 text-xs font-semibold text-red-400 transition hover:bg-red-900/50 hover:text-red-300"
+        >
+          Keluar
+        </button>
       </div>
     </header>
   );
