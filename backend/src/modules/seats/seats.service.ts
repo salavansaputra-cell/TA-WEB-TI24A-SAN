@@ -1,8 +1,11 @@
 import {
+  BadRequestException,
+  ConflictException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
 
+import { CreateSeatDto } from './dto/create-seat.dto.js';
 import { PrismaService } from '../../prisma/prisma.service.js';
 
 @Injectable()
@@ -77,12 +80,69 @@ export class SeatsService {
       },
     });
 
-    if (!seat) {
-      throw new NotFoundException(
-        'Kursi tidak ditemukan.',
-      );
-    }
+    async create(dto: CreateSeatDto) {
+  const row = dto.row.trim().toUpperCase();
+  const seatType = dto.seatType.trim().toUpperCase();
 
-    return seat;
+  if (!row || !seatType) {
+    throw new BadRequestException(
+      'Baris dan tipe kursi tidak boleh kosong.',
+    );
   }
+
+  const studio = await this.prisma.studio.findUnique({
+    where: { id: dto.studioId },
+    include: {
+      _count: {
+        select: {
+          seats: true,
+        },
+      },
+    },
+  });
+
+  if (!studio) {
+    throw new NotFoundException(
+      'Studio tidak ditemukan.',
+    );
+  }
+
+  if (studio._count.seats >= studio.capacity) {
+    throw new BadRequestException(
+      'Jumlah kursi sudah mencapai kapasitas studio.',
+    );
+  }
+
+  const existingSeat =
+    await this.prisma.seat.findUnique({
+      where: {
+        studioId_row_number: {
+          studioId: dto.studioId,
+          row,
+          number: dto.number,
+        },
+      },
+    });
+
+  if (existingSeat) {
+    throw new ConflictException(
+      'Nomor kursi tersebut sudah digunakan pada studio ini.',
+    );
+  }
+
+  return this.prisma.seat.create({
+    data: {
+      studioId: dto.studioId,
+      row,
+      number: dto.number,
+      seatType,
+    },
+    include: {
+      studio: {
+        include: {
+          cinema: true,
+        },
+      },
+    },
+  });
 }
