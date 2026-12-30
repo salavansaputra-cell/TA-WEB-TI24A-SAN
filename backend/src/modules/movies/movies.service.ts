@@ -18,7 +18,7 @@ interface TmdbGenre {
   name: string;
 }
 
-interface TmdbMovie {
+export interface TmdbMovie {
   id: number;
   title: string;
   overview?: string;
