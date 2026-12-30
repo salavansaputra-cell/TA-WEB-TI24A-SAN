@@ -99,6 +99,39 @@ export class MoviesService {
     return Math.min(value, 500);
   }
 
+  // ==========================================
+  // TMDB: FILM POPULER
+  // ==========================================
+
+  async getPopular(page?: string) {
+    const pageNumber = this.normalizePage(page);
+
+    return this.requestTmdb(
+      `/movie/popular?language=id-ID&page=${pageNumber}`,
+    );
+  }
+
+  // ==========================================
+  // TMDB: PENCARIAN FILM
+  // ==========================================
+
+  async searchMovies(query: string, page?: string) {
+    const keyword = query?.trim();
+
+    if (!keyword) {
+      throw new BadRequestException(
+        'Kata kunci pencarian film wajib diisi.',
+      );
+    }
+
+    const pageNumber = this.normalizePage(page);
+
+    return this.requestTmdb(
+      `/search/movie?query=${encodeURIComponent(keyword)}&language=id-ID&page=${pageNumber}&include_adult=false`,
+    );
+  }
+
+
   async findAll() {
     return this.prisma.movie.findMany({
       where: {
