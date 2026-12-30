@@ -290,6 +290,9 @@ export class MoviesService {
     };
   }
 
+  // ==========================================
+  // DATABASE: DAFTAR FILM
+  // ==========================================
 
   async findAll() {
     return this.prisma.movie.findMany({
@@ -304,6 +307,10 @@ export class MoviesService {
       },
     });
   }
+
+  // ==========================================
+  // DATABASE: DETAIL FILM
+  // ==========================================
 
   async findOne(id: string) {
     const movie = await this.prisma.movie.findFirst({
@@ -330,13 +337,18 @@ export class MoviesService {
     return movie;
   }
 
+  // ==========================================
+  // DATABASE: TAMBAH FILM
+  // ==========================================
+
   async create(dto: CreateMovieDto) {
     if (dto.tmdbId !== undefined) {
-      const existingMovie = await this.prisma.movie.findUnique({
-        where: {
-          tmdbId: dto.tmdbId,
-        },
-      });
+      const existingMovie =
+        await this.prisma.movie.findUnique({
+          where: {
+            tmdbId: dto.tmdbId,
+          },
+        });
 
       if (existingMovie) {
         throw new ConflictException(
@@ -359,10 +371,16 @@ export class MoviesService {
       data: {
         ...movieData,
         ...(releaseDate !== undefined
-          ? { releaseDate: releaseDate ? new Date(releaseDate) : null }
+          ? {
+              releaseDate: releaseDate
+                ? new Date(releaseDate)
+                : null,
+            }
           : {}),
         genres: {
-          connect: genreIds.map((id) => ({ id })),
+          connect: genreIds.map((genreId) => ({
+            id: genreId,
+          })),
         },
       },
       include: {
@@ -371,13 +389,18 @@ export class MoviesService {
     });
   }
 
+  // ==========================================
+  // DATABASE: UPDATE FILM
+  // ==========================================
+
   async update(
     id: string,
     dto: UpdateMovieDto,
   ) {
-    const existingMovie = await this.prisma.movie.findUnique({
-      where: { id },
-    });
+    const existingMovie =
+      await this.prisma.movie.findUnique({
+        where: { id },
+      });
 
     if (!existingMovie) {
       throw new NotFoundException(
@@ -386,12 +409,13 @@ export class MoviesService {
     }
 
     if (dto.tmdbId !== undefined) {
-      const duplicateMovie = await this.prisma.movie.findFirst({
-        where: {
-          tmdbId: dto.tmdbId,
-          NOT: { id },
-        },
-      });
+      const duplicateMovie =
+        await this.prisma.movie.findFirst({
+          where: {
+            tmdbId: dto.tmdbId,
+            NOT: { id },
+          },
+        });
 
       if (duplicateMovie) {
         throw new ConflictException(
@@ -415,7 +439,11 @@ export class MoviesService {
       data: {
         ...movieData,
         ...(releaseDate !== undefined
-          ? { releaseDate: releaseDate ? new Date(releaseDate) : null }
+          ? {
+              releaseDate: releaseDate
+                ? new Date(releaseDate)
+                : null,
+            }
           : {}),
         ...(genreIds !== undefined
           ? {
@@ -432,6 +460,10 @@ export class MoviesService {
       },
     });
   }
+
+  // ==========================================
+  // DATABASE: NONAKTIFKAN FILM
+  // ==========================================
 
   async remove(id: string) {
     const movie = await this.prisma.movie.findUnique({
@@ -461,6 +493,10 @@ export class MoviesService {
       message: 'Film berhasil dinonaktifkan.',
     };
   }
+
+  // ==========================================
+  // VALIDASI GENRE
+  // ==========================================
 
   private async validateGenres(
     genreIds: string[],
