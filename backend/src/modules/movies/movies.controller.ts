@@ -7,6 +7,7 @@ import {
   Param,
   Patch,
   Post,
+  Query,
   UseGuards,
 } from '@nestjs/common';
 
@@ -23,6 +24,30 @@ export class MoviesController {
   constructor(
     private readonly moviesService: MoviesService,
   ) {}
+
+  // TMDB: film populer
+@Get('popular')
+getPopular(@Query('page') page?: string) {
+  return this.moviesService.getPopular(page);
+}
+
+// TMDB: pencarian film
+@Get('search')
+searchMovies(
+  @Query('query') query: string,
+  @Query('page') page?: string,
+) {
+  return this.moviesService.searchMovies(query, page);
+}
+
+// TMDB: film berdasarkan genre
+@Get('discover')
+discoverMovies(
+  @Query('genre') genre: string,
+  @Query('page') page?: string,
+) {
+  return this.moviesService.discoverMovies(genre, page);
+}
 
   @Get()
   findAll() {
@@ -63,4 +88,5 @@ export class MoviesController {
   ) {
     return this.moviesService.remove(id);
   }
+  
 }
