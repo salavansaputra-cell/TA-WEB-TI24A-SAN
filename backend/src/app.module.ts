@@ -14,6 +14,7 @@ import { MoviesModule } from './modules/movies/movies.module.js';
 import { GenresModule } from './modules/genres/genres.module.js';
 import { CinemasModule } from './modules/cinemas/cinemas.module.js';
 import { StudiosModule } from './modules/studios/studios.module.js';
+import { SeatsModule } from './modules/seats/seats.module.js';
 
 @Module({
   imports: [
@@ -42,6 +43,7 @@ MoviesModule,
 GenresModule,
 CinemasModule,
 StudiosModule,
+SeatsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
