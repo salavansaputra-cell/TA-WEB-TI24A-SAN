@@ -1,3 +1,30 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { apiFetch, saveAuthToken, clearAuthToken } from "@/lib/api";
+
+type LoginResponse = {
+  message: string;
+  user: {
+    id: string;
+    name: string;
+    email: string;
+    role: string;
+  };
+  accessToken: string;
+};
+
+type AdminCheckResponse = {
+  message: string;
+  user: {
+    id: string;
+    email: string;
+    role: string;
+  };
+};
+
 export default function AdminLoginPage() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#090909] text-white">
