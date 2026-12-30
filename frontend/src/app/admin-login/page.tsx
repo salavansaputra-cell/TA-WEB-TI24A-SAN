@@ -40,7 +40,19 @@ export default function AdminLoginPage() {
     setError("");
 
     try {
-      // Proses autentikasi ditambahkan pada commit berikutnya.
+      const result = await apiFetch<LoginResponse>("/auth/login", {
+        method: "POST",
+        body: JSON.stringify({
+          email,
+          password,
+        }),
+      });
+
+      if (!result.accessToken) {
+        throw new Error("Token login tidak ditemukan.");
+      }
+
+      saveAuthToken(result.accessToken);
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Terjadi kesalahan saat login.",
