@@ -1,19 +1,103 @@
-
 import {
+  BadGatewayException,
+  BadRequestException,
   ConflictException,
   Injectable,
   NotFoundException,
+  ServiceUnavailableException,
 } from '@nestjs/common';
+
+import { ConfigService } from '@nestjs/config';
 
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { CreateMovieDto } from './dto/create-movie.dto.js';
 import { UpdateMovieDto } from './dto/update-movie.dto.js';
 
+interface TmdbGenre {
+  id: number;
+  name: string;
+}
+
+interface TmdbMovie {
+  id: number;
+  title: string;
+  overview?: string;
+  poster_path?: string | null;
+  backdrop_path?: string | null;
+  runtime?: number | null;
+  release_date?: string;
+  genres?: TmdbGenre[];
+}
+
 @Injectable()
 export class MoviesService {
   constructor(
     private readonly prisma: PrismaService,
+    private readonly configService: ConfigService,
   ) {}
+
+  // ==========================================
+  // TMDB REQUEST
+  // ==========================================
+
+  private async requestTmdb<T>(path: string): Promise<T> {
+    const token = this.configService.get<string>(
+      'TMDB_ACCESS_TOKEN',
+    );
+
+    const baseUrl =
+      this.configService.get<string>('TMDB_BASE_URL') ||
+      'https://api.themoviedb.org/3';
+
+    if (!token) {
+      throw new ServiceUnavailableException(
+        'Token TMDB belum dikonfigurasi.',
+      );
+    }
+
+    try {
+      const response = await fetch(
+        `${baseUrl.replace(/\/+$/, '')}${path}`,
+        {
+          method: 'GET',
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: 'application/json',
+          },
+          signal: AbortSignal.timeout(10000),
+        },
+      );
+
+      if (!response.ok) {
+        throw new BadGatewayException(
+          `TMDB mengalami kesalahan. Status: ${response.status}`,
+        );
+      }
+
+      return (await response.json()) as T;
+    } catch (error) {
+      if (
+        error instanceof BadGatewayException ||
+        error instanceof ServiceUnavailableException
+      ) {
+        throw error;
+      }
+
+      throw new BadGatewayException(
+        'Tidak dapat terhubung ke layanan TMDB.',
+      );
+    }
+  }
+
+  private normalizePage(page?: string): number {
+    const value = Number(page || 1);
+
+    if (!Number.isInteger(value) || value < 1) {
+      return 1;
+    }
+
+    return Math.min(value, 500);
+  }
 
   async findAll() {
     return this.prisma.movie.findMany({
