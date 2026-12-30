@@ -131,6 +131,15 @@ export default function AdminLoginPage() {
             />
           </div>
 
+          {error && (
+            <div
+              role="alert"
+              className="rounded-lg border border-red-900 bg-red-950/40 p-3 text-sm leading-5 text-red-300"
+            >
+              {error}
+            </div>
+          )}
+
           <button
             type="submit"
             disabled={loading}
