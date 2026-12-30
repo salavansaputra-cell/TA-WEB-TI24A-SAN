@@ -66,6 +66,8 @@ export default function AdminLoginPage() {
           "Akun berhasil login, tetapi tidak memiliki hak akses Admin.",
         );
       }
+
+      router.replace("/admin");
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Terjadi kesalahan saat login.",
