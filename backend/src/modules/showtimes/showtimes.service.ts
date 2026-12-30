@@ -26,10 +26,6 @@ export class ShowtimesService {
       include: {
         seat: true,
       },
-      orderBy: [
-        { seat: { row: 'asc' as const } },
-        { seat: { number: 'asc' as const } },
-      ],
     },
     _count: {
       select: {
@@ -246,7 +242,7 @@ export class ShowtimesService {
 
     if (changingStructure && bookingCount > 0) {
       throw new ConflictException(
-        'Film, studio, dan waktu tayang tidak dapat diubah karena jadwal sudah memiliki transaksi booking.',
+        'Data utama jadwal tidak dapat diubah karena sudah memiliki booking.',
       );
     }
 
