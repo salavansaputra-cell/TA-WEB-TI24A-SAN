@@ -1,4 +1,4 @@
-import {
+﻿import {
   IsNotEmpty,
   IsString,
   MaxLength,
@@ -7,6 +7,6 @@ import {
 export class CreateGenreDto {
   @IsString()
   @IsNotEmpty()
-  @MaxLength(50)
-  name!: string;
+  @MaxLength(100)
+  name: string;
 }

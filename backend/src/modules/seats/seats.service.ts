@@ -1,8 +1,7 @@
-import {
-  BadRequestException,
-  ConflictException,
+﻿import {
   Injectable,
   NotFoundException,
+  ConflictException,
 } from '@nestjs/common';
 
 import { PrismaService } from '../../prisma/prisma.service.js';
@@ -11,9 +10,7 @@ import { UpdateSeatDto } from './dto/update-seat.dto.js';
 
 @Injectable()
 export class SeatsService {
-  constructor(
-    private readonly prisma: PrismaService,
-  ) {}
+  constructor(private readonly prisma: PrismaService) {}
 
   async findAll() {
     return this.prisma.seat.findMany({
@@ -21,39 +18,6 @@ export class SeatsService {
         studio: {
           include: {
             cinema: true,
-          },
-        },
-        _count: {
-          select: {
-            showtimeSeats: true,
-          },
-        },
-      },
-      orderBy: [
-        { studioId: 'asc' },
-        { row: 'asc' },
-        { number: 'asc' },
-      ],
-    });
-  }
-
-  async findByStudio(studioId: string) {
-    const studio = await this.prisma.studio.findUnique({
-      where: { id: studioId },
-    });
-
-    if (!studio) {
-      throw new NotFoundException(
-        'Studio tidak ditemukan.',
-      );
-    }
-
-    return this.prisma.seat.findMany({
-      where: { studioId },
-      include: {
-        _count: {
-          select: {
-            showtimeSeats: true,
           },
         },
       },
@@ -73,221 +37,95 @@ export class SeatsService {
             cinema: true,
           },
         },
-        _count: {
-          select: {
-            showtimeSeats: true,
-          },
-        },
       },
     });
 
     if (!seat) {
-      throw new NotFoundException(
-        'Kursi tidak ditemukan.',
-      );
+      throw new NotFoundException('Seat tidak ditemukan');
     }
 
     return seat;
   }
 
   async create(dto: CreateSeatDto) {
-    const row = dto.row.trim().toUpperCase();
-    const seatType = dto.seatType.trim().toUpperCase();
-
-    if (!row || !seatType) {
-      throw new BadRequestException(
-        'Baris dan tipe kursi tidak boleh kosong.',
-      );
-    }
-
     const studio = await this.prisma.studio.findUnique({
       where: { id: dto.studioId },
-      include: {
-        _count: {
-          select: {
-            seats: true,
-          },
-        },
-      },
     });
 
     if (!studio) {
-      throw new NotFoundException(
-        'Studio tidak ditemukan.',
-      );
+      throw new NotFoundException('Studio tidak ditemukan');
     }
 
-    if (studio._count.seats >= studio.capacity) {
-      throw new BadRequestException(
-        'Jumlah kursi sudah mencapai kapasitas studio.',
-      );
-    }
-
-    const existingSeat =
-      await this.prisma.seat.findUnique({
-        where: {
-          studioId_row_number: {
-            studioId: dto.studioId,
-            row,
-            number: dto.number,
-          },
-        },
-      });
+    const existingSeat = await this.prisma.seat.findFirst({
+      where: {
+        studioId: dto.studioId,
+        row: dto.rowLabel,
+        number: dto.seatNumber,
+      },
+    });
 
     if (existingSeat) {
-      throw new ConflictException(
-        'Nomor kursi tersebut sudah digunakan pada studio ini.',
-      );
+      throw new ConflictException('Kursi sudah tersedia');
     }
 
     return this.prisma.seat.create({
       data: {
         studioId: dto.studioId,
-        row,
-        number: dto.number,
-        seatType,
-      },
-      include: {
-        studio: {
-          include: {
-            cinema: true,
-          },
-        },
+        row: dto.rowLabel,
+        number: dto.seatNumber,
       },
     });
   }
 
-  async update(
-    id: string,
-    dto: UpdateSeatDto,
-  ) {
-    const seat = await this.findOne(id);
+  async update(id: string, dto: UpdateSeatDto) {
+    await this.findOne(id);
 
-    const row =
-      dto.row !== undefined
-        ? dto.row.trim().toUpperCase()
-        : seat.row;
+    const currentSeat = await this.prisma.seat.findUniqueOrThrow({
+      where: { id },
+    });
 
-    const seatType =
-      dto.seatType !== undefined
-        ? dto.seatType.trim().toUpperCase()
-        : seat.seatType;
+    const targetStudioId = dto.studioId ?? currentSeat.studioId;
+    const targetRow = dto.rowLabel ?? currentSeat.row;
+    const targetNumber = dto.seatNumber ?? currentSeat.number;
 
-    const studioId =
-      dto.studioId ?? seat.studioId;
-
-    const number =
-      dto.number ?? seat.number;
-
-    if (!row || !seatType) {
-      throw new BadRequestException(
-        'Baris dan tipe kursi tidak boleh kosong.',
-      );
-    }
-
-    const identityChanged =
-      studioId !== seat.studioId ||
-      row !== seat.row ||
-      number !== seat.number;
-
-    if (
-      identityChanged &&
-      seat._count.showtimeSeats > 0
-    ) {
-      throw new ConflictException(
-        'Identitas kursi tidak dapat diubah karena sudah terhubung dengan jadwal tayang.',
-      );
-    }
-
-    if (dto.studioId !== undefined) {
-      const studio =
-        await this.prisma.studio.findUnique({
-          where: { id: studioId },
-          include: {
-            _count: {
-              select: {
-                seats: true,
-              },
-            },
-          },
-        });
+    if (dto.studioId) {
+      const studio = await this.prisma.studio.findUnique({
+        where: { id: dto.studioId },
+      });
 
       if (!studio) {
-        throw new NotFoundException(
-          'Studio tujuan tidak ditemukan.',
-        );
-      }
-
-      if (
-        studioId !== seat.studioId &&
-        studio._count.seats >= studio.capacity
-      ) {
-        throw new BadRequestException(
-          'Kapasitas studio tujuan sudah penuh.',
-        );
+        throw new NotFoundException('Studio tidak ditemukan');
       }
     }
 
-    if (identityChanged) {
-      const duplicate =
-        await this.prisma.seat.findUnique({
-          where: {
-            studioId_row_number: {
-              studioId,
-              row,
-              number,
-            },
-          },
-        });
+    const duplicate = await this.prisma.seat.findFirst({
+      where: {
+        id: { not: id },
+        studioId: targetStudioId,
+        row: targetRow,
+        number: targetNumber,
+      },
+    });
 
-      if (duplicate && duplicate.id !== id) {
-        throw new ConflictException(
-          'Kombinasi baris dan nomor kursi sudah digunakan.',
-        );
-      }
+    if (duplicate) {
+      throw new ConflictException('Kombinasi kursi sudah digunakan');
     }
 
     return this.prisma.seat.update({
       where: { id },
       data: {
-        ...(dto.studioId !== undefined
-          ? { studioId }
-          : {}),
-        ...(dto.row !== undefined
-          ? { row }
-          : {}),
-        ...(dto.number !== undefined
-          ? { number }
-          : {}),
-        ...(dto.seatType !== undefined
-          ? { seatType }
-          : {}),
-      },
-      include: {
-        studio: {
-          include: {
-            cinema: true,
-          },
-        },
+        studioId: dto.studioId,
+        row: dto.rowLabel,
+        number: dto.seatNumber,
       },
     });
   }
 
   async remove(id: string) {
-    const seat = await this.findOne(id);
+    await this.findOne(id);
 
-    if (seat._count.showtimeSeats > 0) {
-      throw new ConflictException(
-        'Kursi tidak dapat dihapus karena sudah terhubung dengan jadwal tayang.',
-      );
-    }
-
-    await this.prisma.seat.delete({
+    return this.prisma.seat.delete({
       where: { id },
     });
-
-    return {
-      message: 'Kursi berhasil dihapus.',
-    };
   }
 }

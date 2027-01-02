@@ -1,4 +1,4 @@
-
+﻿
 import {
   IsEmail,
   IsNotEmpty,
@@ -7,12 +7,13 @@ import {
 } from 'class-validator';
 
 export class LoginDto {
-  @IsEmail({}, { message: 'Format email tidak valid.' })
-  @MaxLength(254)
-  email!: string;
+  @IsEmail()
+  @IsNotEmpty()
+  email: string;
 
   @IsString()
-  @IsNotEmpty({ message: 'Password wajib diisi.' })
+  @IsNotEmpty()
   @MaxLength(72)
-  password!: string;
+  password: string;
 }
+

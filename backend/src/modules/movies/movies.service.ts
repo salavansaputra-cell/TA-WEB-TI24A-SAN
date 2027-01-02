@@ -1,33 +1,16 @@
+﻿
 import {
-  BadGatewayException,
-  BadRequestException,
-  ConflictException,
   Injectable,
   NotFoundException,
+  BadGatewayException,
   ServiceUnavailableException,
+  BadRequestException,
 } from '@nestjs/common';
 
 import { ConfigService } from '@nestjs/config';
-
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { CreateMovieDto } from './dto/create-movie.dto.js';
 import { UpdateMovieDto } from './dto/update-movie.dto.js';
-
-interface TmdbGenre {
-  id: number;
-  name: string;
-}
-
-export interface TmdbMovie {
-  id: number;
-  title: string;
-  overview?: string;
-  poster_path?: string | null;
-  backdrop_path?: string | null;
-  runtime?: number | null;
-  release_date?: string;
-  genres?: TmdbGenre[];
-}
 
 @Injectable()
 export class MoviesService {
@@ -37,21 +20,16 @@ export class MoviesService {
   ) {}
 
   // ==========================================
-  // TMDB REQUEST
+  // TMDB API
   // ==========================================
 
-  private async requestTmdb<T>(path: string): Promise<T> {
-    const token = this.configService.get<string>(
-      'TMDB_ACCESS_TOKEN',
-    );
+  private async requestTmdb(path: string): Promise<unknown> {
+    const token = this.configService.get<string>('TMDB_ACCESS_TOKEN');
+    const baseUrl = this.configService.get<string>('TMDB_BASE_URL');
 
-    const baseUrl =
-      this.configService.get<string>('TMDB_BASE_URL') ||
-      'https://api.themoviedb.org/3';
-
-    if (!token) {
+    if (!token || !baseUrl) {
       throw new ServiceUnavailableException(
-        'Token TMDB belum dikonfigurasi.',
+        'Konfigurasi TMDB belum tersedia.',
       );
     }
 
@@ -70,11 +48,11 @@ export class MoviesService {
 
       if (!response.ok) {
         throw new BadGatewayException(
-          `TMDB mengalami kesalahan. Status: ${response.status}`,
+          `TMDB API mengalami kesalahan. Status: ${response.status}`,
         );
       }
 
-      return (await response.json()) as T;
+      return await response.json();
     } catch (error) {
       if (
         error instanceof BadGatewayException ||
@@ -89,22 +67,15 @@ export class MoviesService {
     }
   }
 
-  private normalizePage(page?: string): number {
-    const value = Number(page || 1);
-
-    if (!Number.isInteger(value) || value < 1) {
-      return 1;
-    }
-
-    return Math.min(value, 500);
-  }
-
   // ==========================================
-  // TMDB: FILM POPULER
+  // FILM POPULER TMDB
   // ==========================================
 
-  async getPopular(page?: string) {
-    const pageNumber = this.normalizePage(page);
+  async getPopular(page = '1') {
+    const pageNumber = Math.max(
+      1,
+      Math.min(500, Number(page) || 1),
+    );
 
     return this.requestTmdb(
       `/movie/popular?language=id-ID&page=${pageNumber}`,
@@ -112,10 +83,10 @@ export class MoviesService {
   }
 
   // ==========================================
-  // TMDB: PENCARIAN FILM
+  // PENCARIAN FILM TMDB
   // ==========================================
 
-  async searchMovies(query: string, page?: string) {
+  async searchMovies(query: string, page = '1') {
     const keyword = query?.trim();
 
     if (!keyword) {
@@ -124,7 +95,10 @@ export class MoviesService {
       );
     }
 
-    const pageNumber = this.normalizePage(page);
+    const pageNumber = Math.max(
+      1,
+      Math.min(500, Number(page) || 1),
+    );
 
     return this.requestTmdb(
       `/search/movie?query=${encodeURIComponent(keyword)}&language=id-ID&page=${pageNumber}&include_adult=false`,
@@ -132,13 +106,13 @@ export class MoviesService {
   }
 
   // ==========================================
-  // TMDB: FILTER GENRE
+  // FILTER FILM BERDASARKAN GENRE TMDB
   // ==========================================
 
-  async discoverMovies(genre: string, page?: string) {
+  async discoverMovies(genre: string, page = '1') {
     if (!genre || !/^\d+$/.test(genre)) {
       throw new BadRequestException(
-        'ID genre TMDB tidak valid.',
+        'ID genre film tidak valid.',
       );
     }
 
@@ -146,11 +120,14 @@ export class MoviesService {
 
     if (!Number.isSafeInteger(genreId) || genreId <= 0) {
       throw new BadRequestException(
-        'ID genre TMDB tidak valid.',
+        'ID genre film tidak valid.',
       );
     }
 
-    const pageNumber = this.normalizePage(page);
+    const pageNumber = Math.max(
+      1,
+      Math.min(500, Number(page) || 1),
+    );
 
     return this.requestTmdb(
       `/discover/movie?include_adult=false&language=id-ID&page=${pageNumber}&region=ID&sort_by=popularity.desc&with_genres=${genreId}`,
@@ -158,7 +135,7 @@ export class MoviesService {
   }
 
   // ==========================================
-  // TMDB: FILM SEDANG TAYANG
+  // FILM SEDANG TAYANG
   // ==========================================
 
   async getNowPlaying() {
@@ -168,7 +145,7 @@ export class MoviesService {
   }
 
   // ==========================================
-  // TMDB: FILM MENDATANG
+  // FILM AKAN DATANG
   // ==========================================
 
   async getUpcoming() {
@@ -178,7 +155,7 @@ export class MoviesService {
   }
 
   // ==========================================
-  // TMDB: DETAIL FILM
+  // DETAIL FILM TMDB
   // ==========================================
 
   async getTmdbMovie(id: string) {
@@ -188,23 +165,34 @@ export class MoviesService {
       );
     }
 
-    return this.requestTmdb<TmdbMovie>(
+    return this.requestTmdb(
       `/movie/${encodeURIComponent(id)}?language=id-ID&append_to_response=credits,videos`,
     );
   }
 
   // ==========================================
-  // TMDB: SINKRONISASI KE DATABASE
+  // SYNC TMDB TO POSTGRESQL
   // ==========================================
 
   async syncTmdbMovie(id: string) {
     if (!/^\d+$/.test(id)) {
-      throw new BadRequestException(
+      throw new NotFoundException(
         'ID film TMDB tidak valid.',
       );
     }
 
-    const movie = await this.getTmdbMovie(id);
+    const rawMovie = await this.getTmdbMovie(id);
+
+    const movie = rawMovie as {
+      id: number;
+      title: string;
+      overview: string;
+      poster_path: string | null;
+      backdrop_path: string | null;
+      runtime: number | null;
+      release_date: string;
+      original_language: string;
+    };
 
     if (!movie.id || !movie.title) {
       throw new NotFoundException(
@@ -212,43 +200,21 @@ export class MoviesService {
       );
     }
 
-    // Genre TMDB disesuaikan dengan tabel Genre TA.
-    const genreRecords = await Promise.all(
-      (movie.genres ?? []).map((genre) =>
-        this.prisma.genre.upsert({
-          where: {
-            name: genre.name,
-          },
-          create: {
-            name: genre.name,
-          },
-          update: {},
-        }),
-      ),
-    );
-
-    const releaseDate =
-      movie.release_date &&
-      !Number.isNaN(Date.parse(movie.release_date))
+    const data = {
+      title: movie.title,
+      synopsis: movie.overview || 'Sinopsis belum tersedia.',
+      posterUrl: movie.poster_path
+        ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
+        : undefined,
+      backdropUrl: movie.backdrop_path
+        ? `https://image.tmdb.org/t/p/w1280${movie.backdrop_path}`
+        : undefined,
+      duration: movie.runtime ?? 1,
+      releaseDate: movie.release_date
         ? new Date(movie.release_date)
-        : null;
-
-    const posterUrl = movie.poster_path
-      ? `https://image.tmdb.org/t/p/w500${movie.poster_path}`
-      : null;
-
-    const backdropUrl = movie.backdrop_path
-      ? `https://image.tmdb.org/t/p/w1280${movie.backdrop_path}`
-      : null;
-
-    const duration =
-      movie.runtime && movie.runtime > 0
-        ? movie.runtime
-        : 1;
-
-    const genreIds = genreRecords.map(
-      (genre) => ({ id: genre.id }),
-    );
+        : undefined,
+      
+    };
 
     const result = await this.prisma.movie.upsert({
       where: {
@@ -256,32 +222,9 @@ export class MoviesService {
       },
       create: {
         tmdbId: movie.id,
-        title: movie.title,
-        synopsis:
-          movie.overview || 'Sinopsis belum tersedia.',
-        posterUrl,
-        backdropUrl,
-        duration,
-        releaseDate,
-        genres: {
-          connect: genreIds,
-        },
+        ...data,
       },
-      update: {
-        title: movie.title,
-        synopsis:
-          movie.overview || 'Sinopsis belum tersedia.',
-        posterUrl,
-        backdropUrl,
-        duration,
-        releaseDate,
-        genres: {
-          set: genreIds,
-        },
-      },
-      include: {
-        genres: true,
-      },
+      update: data,
     });
 
     return {
@@ -291,14 +234,11 @@ export class MoviesService {
   }
 
   // ==========================================
-  // DATABASE: DAFTAR FILM
+  // MOVIES DATABASE - POSTGRESQL
   // ==========================================
 
   async findAll() {
     return this.prisma.movie.findMany({
-      where: {
-        isActive: true,
-      },
       include: {
         genres: true,
       },
@@ -308,23 +248,11 @@ export class MoviesService {
     });
   }
 
-  // ==========================================
-  // DATABASE: DETAIL FILM
-  // ==========================================
-
   async findOne(id: string) {
-    const movie = await this.prisma.movie.findFirst({
-      where: {
-        id,
-        isActive: true,
-      },
+    const movie = await this.prisma.movie.findUnique({
+      where: { id },
       include: {
         genres: true,
-        _count: {
-          select: {
-            showtimes: true,
-          },
-        },
       },
     });
 
@@ -338,185 +266,63 @@ export class MoviesService {
   }
 
   // ==========================================
-  // DATABASE: TAMBAH FILM
+  // TAMBAH FILM
   // ==========================================
 
   async create(dto: CreateMovieDto) {
-    if (dto.tmdbId !== undefined) {
-      const existingMovie =
-        await this.prisma.movie.findUnique({
-          where: {
-            tmdbId: dto.tmdbId,
-          },
-        });
-
-      if (existingMovie) {
-        throw new ConflictException(
-          'ID TMDB sudah digunakan.',
-        );
-      }
-    }
-
-    const genreIds = dto.genreIds ?? [];
-
-    await this.validateGenres(genreIds);
-
-    const {
-      genreIds: _genreIds,
-      releaseDate,
-      ...movieData
-    } = dto;
-
     return this.prisma.movie.create({
       data: {
-        ...movieData,
-        ...(releaseDate !== undefined
-          ? {
-              releaseDate: releaseDate
-                ? new Date(releaseDate)
-                : null,
-            }
-          : {}),
-        genres: {
-          connect: genreIds.map((genreId) => ({
-            id: genreId,
-          })),
-        },
-      },
-      include: {
-        genres: true,
+        tmdbId: dto.tmdbId,
+        title: dto.title,
+        synopsis: dto.synopsis,
+        posterUrl: dto.posterPath,
+        backdropUrl: dto.backdropPath,
+        duration: dto.duration,
+        releaseDate: dto.releaseDate
+          ? new Date(dto.releaseDate)
+          : undefined,
+        
       },
     });
   }
 
   // ==========================================
-  // DATABASE: UPDATE FILM
+  // UPDATE FILM
   // ==========================================
 
-  async update(
-    id: string,
-    dto: UpdateMovieDto,
-  ) {
-    const existingMovie =
-      await this.prisma.movie.findUnique({
-        where: { id },
-      });
-
-    if (!existingMovie) {
-      throw new NotFoundException(
-        'Film tidak ditemukan.',
-      );
-    }
-
-    if (dto.tmdbId !== undefined) {
-      const duplicateMovie =
-        await this.prisma.movie.findFirst({
-          where: {
-            tmdbId: dto.tmdbId,
-            NOT: { id },
-          },
-        });
-
-      if (duplicateMovie) {
-        throw new ConflictException(
-          'ID TMDB sudah digunakan film lain.',
-        );
-      }
-    }
-
-    if (dto.genreIds !== undefined) {
-      await this.validateGenres(dto.genreIds);
-    }
-
-    const {
-      genreIds,
-      releaseDate,
-      ...movieData
-    } = dto;
+  async update(id: string, dto: UpdateMovieDto) {
+    await this.findOne(id);
 
     return this.prisma.movie.update({
       where: { id },
       data: {
-        ...movieData,
-        ...(releaseDate !== undefined
-          ? {
-              releaseDate: releaseDate
-                ? new Date(releaseDate)
-                : null,
-            }
-          : {}),
-        ...(genreIds !== undefined
-          ? {
-              genres: {
-                set: genreIds.map((genreId) => ({
-                  id: genreId,
-                })),
-              },
-            }
-          : {}),
-      },
-      include: {
-        genres: true,
+        tmdbId: dto.tmdbId,
+        title: dto.title,
+        synopsis: dto.synopsis,
+        posterUrl: dto.posterPath,
+        backdropUrl: dto.backdropPath,
+        duration: dto.duration,
+        releaseDate: dto.releaseDate
+          ? new Date(dto.releaseDate)
+          : undefined,
+        
       },
     });
   }
 
   // ==========================================
-  // DATABASE: NONAKTIFKAN FILM
+  // HAPUS FILM
   // ==========================================
 
   async remove(id: string) {
-    const movie = await this.prisma.movie.findUnique({
+    await this.findOne(id);
+
+    return this.prisma.movie.delete({
       where: { id },
     });
-
-    if (!movie) {
-      throw new NotFoundException(
-        'Film tidak ditemukan.',
-      );
-    }
-
-    if (!movie.isActive) {
-      throw new ConflictException(
-        'Film sudah dinonaktifkan.',
-      );
-    }
-
-    await this.prisma.movie.update({
-      where: { id },
-      data: {
-        isActive: false,
-      },
-    });
-
-    return {
-      message: 'Film berhasil dinonaktifkan.',
-    };
-  }
-
-  // ==========================================
-  // VALIDASI GENRE
-  // ==========================================
-
-  private async validateGenres(
-    genreIds: string[],
-  ): Promise<void> {
-    if (genreIds.length === 0) {
-      return;
-    }
-
-    const count = await this.prisma.genre.count({
-      where: {
-        id: {
-          in: genreIds,
-        },
-      },
-    });
-
-    if (count !== genreIds.length) {
-      throw new NotFoundException(
-        'Satu atau beberapa genre tidak ditemukan.',
-      );
-    }
   }
 }
+
+
+
+

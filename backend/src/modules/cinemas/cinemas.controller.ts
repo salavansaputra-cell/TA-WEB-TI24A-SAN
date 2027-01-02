@@ -1,11 +1,12 @@
+﻿
 import {
-  Body,
   Controller,
-  Delete,
   Get,
-  Param,
-  Patch,
   Post,
+  Put,
+  Delete,
+  Body,
+  Param,
   UseGuards,
 } from '@nestjs/common';
 
@@ -19,9 +20,7 @@ import { Roles } from '../auth/decorators/roles.decorator.js';
 
 @Controller('cinemas')
 export class CinemasController {
-  constructor(
-    private readonly cinemasService: CinemasService,
-  ) {}
+  constructor(private readonly cinemasService: CinemasService) {}
 
   @Get()
   findAll() {
@@ -29,24 +28,20 @@ export class CinemasController {
   }
 
   @Get(':id')
-  findOne(
-    @Param('id') id: string,
-  ) {
+  findOne(@Param('id') id: string) {
     return this.cinemasService.findOne(id);
   }
 
+  @Post()
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
-  @Post()
-  create(
-    @Body() dto: CreateCinemaDto,
-  ) {
+  create(@Body() dto: CreateCinemaDto) {
     return this.cinemasService.create(dto);
   }
 
+  @Put(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
-  @Patch(':id')
   update(
     @Param('id') id: string,
     @Body() dto: UpdateCinemaDto,
@@ -54,12 +49,11 @@ export class CinemasController {
     return this.cinemasService.update(id, dto);
   }
 
+  @Delete(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
-  @Delete(':id')
-  remove(
-    @Param('id') id: string,
-  ) {
+  remove(@Param('id') id: string) {
     return this.cinemasService.remove(id);
   }
 }
+

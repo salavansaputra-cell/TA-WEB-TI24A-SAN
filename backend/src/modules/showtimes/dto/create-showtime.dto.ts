@@ -1,32 +1,29 @@
+﻿
 import {
-  IsDateString,
-  IsNotEmpty,
-  IsNumber,
   IsString,
-  Max,
-  MaxLength,
+  IsDateString,
+  IsNumber,
   Min,
+  Max,
 } from 'class-validator';
 
 export class CreateShowtimeDto {
   @IsString()
-  @IsNotEmpty()
-  @MaxLength(100)
-  movieId!: string;
+  movieId: string;
 
   @IsString()
-  @IsNotEmpty()
-  @MaxLength(100)
-  studioId!: string;
+  studioId: string;
 
   @IsDateString()
-  startTime!: string;
+  startTime: string;
 
   @IsDateString()
-  endTime!: string;
+  endTime: string;
 
   @IsNumber({ maxDecimalPlaces: 2 })
   @Min(1)
   @Max(1000000)
-  price!: number;
+  price: number;
 }
+
+

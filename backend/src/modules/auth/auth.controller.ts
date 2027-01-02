@@ -1,25 +1,30 @@
-
-import {
+﻿import {
   Body,
   Controller,
-  Get,
   Post,
+  Get,
   UseGuards,
+  Request,
 } from '@nestjs/common';
-
 import { AuthService } from './auth.service.js';
 import { RegisterDto } from './dto/register.dto.js';
 import { LoginDto } from './dto/login.dto.js';
 import { JwtAuthGuard } from './guards/jwt-auth.guard.js';
-import { RolesGuard } from './guards/roles.guard.js';
-import { CurrentUser } from './decorators/current-user.decorator.js';
+import type { Request as ExpressRequest } from 'express';
 import { Roles } from './decorators/roles.decorator.js';
+import { RolesGuard } from './guards/roles.guard.js';
+
+interface AuthenticatedRequest extends ExpressRequest {
+  user: {
+    sub: string;
+    email: string;
+    role: string;
+  };
+}
 
 @Controller('auth')
 export class AuthController {
-  constructor(
-    private readonly authService: AuthService,
-  ) {}
+  constructor(private readonly authService: AuthService) {}
 
   @Post('register')
   register(@Body() dto: RegisterDto) {
@@ -32,35 +37,23 @@ export class AuthController {
   }
 
   @UseGuards(JwtAuthGuard)
-  @Get('me')
-  getProfile(
-    @CurrentUser()
-    user: {
-      id: string;
-      email: string;
-      role: string;
-    },
-  ) {
+  @Get('profile')
+  profile(@Request() req: AuthenticatedRequest) {
     return {
-      message: 'Profil pengguna berhasil diambil.',
-      user,
+      message: 'Berhasil mengakses profil',
+      user: req.user,
     };
   }
 
+  // ENDPOINT KHUSUS ADMIN
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
-  @Get('admin-check')
-  adminCheck(
-    @CurrentUser()
-    user: {
-      id: string;
-      email: string;
-      role: string;
-    },
-  ) {
+  @Get('admin-test')
+  adminTest(@Request() req: AuthenticatedRequest) {
     return {
-      message: 'Akses ADMIN berhasil.',
-      user,
+      message: 'Akses ADMIN berhasil',
+      user: req.user,
     };
   }
 }
+

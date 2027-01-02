@@ -1,4 +1,4 @@
-import {
+﻿import {
   IsInt,
   IsNotEmpty,
   IsString,
@@ -10,20 +10,15 @@ import {
 export class CreateSeatDto {
   @IsString()
   @IsNotEmpty()
-  studioId!: string;
+  studioId: string;
 
   @IsString()
   @IsNotEmpty()
   @MaxLength(5)
-  row!: string;
+  rowLabel: string;
 
   @IsInt()
   @Min(1)
   @Max(100)
-  number!: number;
-
-  @IsString()
-  @IsNotEmpty()
-  @MaxLength(30)
-  seatType!: string;
+  seatNumber: number;
 }

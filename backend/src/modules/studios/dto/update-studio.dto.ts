@@ -1,7 +1,4 @@
-
-import { PartialType } from '@nestjs/mapped-types';
+﻿import { PartialType } from '@nestjs/mapped-types';
 import { CreateStudioDto } from './create-studio.dto.js';
 
-export class UpdateStudioDto extends PartialType(
-  CreateStudioDto,
-) {}
+export class UpdateStudioDto extends PartialType(CreateStudioDto) {}

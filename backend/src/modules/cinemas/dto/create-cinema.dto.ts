@@ -1,4 +1,4 @@
-import {
+﻿import {
   IsNotEmpty,
   IsString,
   MaxLength,
@@ -7,16 +7,15 @@ import {
 export class CreateCinemaDto {
   @IsString()
   @IsNotEmpty()
-  @MaxLength(100)
-  name!: string;
+  @MaxLength(150)
+  name: string;
 
   @IsString()
   @IsNotEmpty()
-  @MaxLength(255)
-  address!: string;
+  address: string;
 
   @IsString()
   @IsNotEmpty()
   @MaxLength(100)
-  city!: string;
+  city: string;
 }

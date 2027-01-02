@@ -1,11 +1,12 @@
+﻿
 import {
-  Body,
   Controller,
-  Delete,
   Get,
-  Param,
-  Patch,
   Post,
+  Put,
+  Delete,
+  Body,
+  Param,
   UseGuards,
 } from '@nestjs/common';
 
@@ -19,41 +20,28 @@ import { Roles } from '../auth/decorators/roles.decorator.js';
 
 @Controller('seats')
 export class SeatsController {
-  constructor(
-    private readonly seatsService: SeatsService,
-  ) {}
+  constructor(private readonly seatsService: SeatsService) {}
 
   @Get()
   findAll() {
     return this.seatsService.findAll();
   }
 
-  @Get('studio/:studioId')
-  findByStudio(
-    @Param('studioId') studioId: string,
-  ) {
-    return this.seatsService.findByStudio(studioId);
-  }
-
   @Get(':id')
-  findOne(
-    @Param('id') id: string,
-  ) {
+  findOne(@Param('id') id: string) {
     return this.seatsService.findOne(id);
   }
 
+  @Post()
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
-  @Post()
-  create(
-    @Body() dto: CreateSeatDto,
-  ) {
+  create(@Body() dto: CreateSeatDto) {
     return this.seatsService.create(dto);
   }
 
+  @Put(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
-  @Patch(':id')
   update(
     @Param('id') id: string,
     @Body() dto: UpdateSeatDto,
@@ -61,12 +49,11 @@ export class SeatsController {
     return this.seatsService.update(id, dto);
   }
 
+  @Delete(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
-  @Delete(':id')
-  remove(
-    @Param('id') id: string,
-  ) {
+  remove(@Param('id') id: string) {
     return this.seatsService.remove(id);
   }
 }
+

@@ -1,27 +1,19 @@
-import {
-  ConflictException,
+﻿import {
   Injectable,
   NotFoundException,
+  ConflictException,
 } from '@nestjs/common';
 
 import { PrismaService } from '../../prisma/prisma.service.js';
-import { CreateGenreDto } from './dto/create-genre.dto.js';
-import { UpdateGenreDto } from './dto/update-genre.dto.js';
 
 @Injectable()
 export class GenresService {
-  constructor(
-    private readonly prisma: PrismaService,
-  ) {}
+  constructor(private readonly prisma: PrismaService) {}
 
   async findAll() {
     return this.prisma.genre.findMany({
       include: {
-        _count: {
-          select: {
-            movies: true,
-          },
-        },
+        movies: true,
       },
       orderBy: {
         name: 'asc',
@@ -33,28 +25,24 @@ export class GenresService {
     const genre = await this.prisma.genre.findUnique({
       where: { id },
       include: {
-        movies: {
-          where: { isActive: true },
-        },
+        movies: true,
       },
     });
 
     if (!genre) {
-      throw new NotFoundException('Genre tidak ditemukan.');
+      throw new NotFoundException('Genre tidak ditemukan');
     }
 
     return genre;
   }
 
-  async create(dto: CreateGenreDto) {
-    const name = dto.name.trim();
-
+  async create(name: string) {
     const existing = await this.prisma.genre.findUnique({
       where: { name },
     });
 
     if (existing) {
-      throw new ConflictException('Genre sudah tersedia.');
+      throw new ConflictException('Genre sudah terdaftar');
     }
 
     return this.prisma.genre.create({
@@ -62,30 +50,17 @@ export class GenresService {
     });
   }
 
-  async update(id: string, dto: UpdateGenreDto) {
-    const existing = await this.prisma.genre.findUnique({
-      where: { id },
-    });
+  async update(id: string, name?: string) {
+    await this.findOne(id);
 
-    if (!existing) {
-      throw new NotFoundException('Genre tidak ditemukan.');
-    }
+    if (name) {
+      const existing = await this.prisma.genre.findUnique({
+        where: { name },
+      });
 
-    if (dto.name === undefined) {
-      return existing;
-    }
-
-    const name = dto.name.trim();
-
-    const duplicate = await this.prisma.genre.findFirst({
-      where: {
-        name,
-        NOT: { id },
-      },
-    });
-
-    if (duplicate) {
-      throw new ConflictException('Nama genre sudah digunakan.');
+      if (existing && existing.id !== id) {
+        throw new ConflictException('Nama genre sudah digunakan');
+      }
     }
 
     return this.prisma.genre.update({
@@ -95,31 +70,10 @@ export class GenresService {
   }
 
   async remove(id: string) {
-    const genre = await this.prisma.genre.findUnique({
-      where: { id },
-      include: {
-        _count: {
-          select: { movies: true },
-        },
-      },
-    });
+    await this.findOne(id);
 
-    if (!genre) {
-      throw new NotFoundException('Genre tidak ditemukan.');
-    }
-
-    if (genre._count.movies > 0) {
-      throw new ConflictException(
-        'Genre tidak dapat dihapus karena masih digunakan oleh film.',
-      );
-    }
-
-    await this.prisma.genre.delete({
+    return this.prisma.genre.delete({
       where: { id },
     });
-
-    return {
-      message: 'Genre berhasil dihapus.',
-    };
   }
 }

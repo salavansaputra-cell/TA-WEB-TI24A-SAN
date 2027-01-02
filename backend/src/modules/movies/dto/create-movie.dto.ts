@@ -1,16 +1,12 @@
-
-import {
-  ArrayUnique,
-  IsArray,
-  IsBoolean,
-  IsDateString,
+﻿import {
   IsInt,
   IsNotEmpty,
   IsOptional,
   IsString,
   IsUrl,
-  MaxLength,
+  Max,
   Min,
+  MaxLength,
 } from 'class-validator';
 
 export class CreateMovieDto {
@@ -21,41 +17,27 @@ export class CreateMovieDto {
 
   @IsString()
   @IsNotEmpty()
-  @MaxLength(200)
-  title!: string;
+  @MaxLength(255)
+  title: string;
 
   @IsOptional()
   @IsString()
-  synopsis?: string | null;
+  synopsis?: string;
 
   @IsOptional()
-  @IsUrl({ require_protocol: true })
-  posterUrl?: string | null;
+  @IsUrl()
+  posterPath?: string;
 
   @IsOptional()
-  @IsUrl({ require_protocol: true })
-  backdropUrl?: string | null;
+  @IsUrl()
+  backdropPath?: string;
 
   @IsInt()
   @Min(1)
-  duration!: number;
-
-  @IsOptional()
-  @IsDateString()
-  releaseDate?: string | null;
+  @Max(500)
+  duration: number;
 
   @IsOptional()
   @IsString()
-  @MaxLength(20)
-  ageRating?: string | null;
-
-  @IsOptional()
-  @IsBoolean()
-  isActive?: boolean;
-
-  @IsOptional()
-  @IsArray()
-  @ArrayUnique()
-  @IsString({ each: true })
-  genreIds?: string[];
+  releaseDate?: string;
 }

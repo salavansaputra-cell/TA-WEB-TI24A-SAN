@@ -1,12 +1,11 @@
-
-import {
-  Body,
+﻿import {
   Controller,
-  Delete,
   Get,
-  Param,
-  Patch,
   Post,
+  Put,
+  Delete,
+  Body,
+  Param,
   UseGuards,
 } from '@nestjs/common';
 
@@ -20,9 +19,7 @@ import { Roles } from '../auth/decorators/roles.decorator.js';
 
 @Controller('studios')
 export class StudiosController {
-  constructor(
-    private readonly studiosService: StudiosService,
-  ) {}
+  constructor(private readonly studiosService: StudiosService) {}
 
   @Get()
   findAll() {
@@ -30,24 +27,20 @@ export class StudiosController {
   }
 
   @Get(':id')
-  findOne(
-    @Param('id') id: string,
-  ) {
+  findOne(@Param('id') id: string) {
     return this.studiosService.findOne(id);
   }
 
+  @Post()
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
-  @Post()
-  create(
-    @Body() dto: CreateStudioDto,
-  ) {
+  create(@Body() dto: CreateStudioDto) {
     return this.studiosService.create(dto);
   }
 
+  @Put(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
-  @Patch(':id')
   update(
     @Param('id') id: string,
     @Body() dto: UpdateStudioDto,
@@ -55,12 +48,10 @@ export class StudiosController {
     return this.studiosService.update(id, dto);
   }
 
+  @Delete(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ADMIN')
-  @Delete(':id')
-  remove(
-    @Param('id') id: string,
-  ) {
+  remove(@Param('id') id: string) {
     return this.studiosService.remove(id);
   }
 }
