@@ -1,3 +1,5 @@
+export const instant = false;
+
 export default function AdminMoviesPage() {
   return (
     <section className="space-y-3">

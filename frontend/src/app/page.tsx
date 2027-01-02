@@ -1,5 +1,7 @@
-﻿import Image from "next/image";
+﻿
+import Image from "next/image";
 import Link from "next/link";
+import HomeMovies from "@/components/movies/home-movies";
 
 export default function Home() {
   return (
@@ -100,8 +102,10 @@ export default function Home() {
         </div>
       </section>
 
+      <HomeMovies />
+
       <footer className="sanflix-footer">
-        © 2026 - 2027 SANFLIX. ALL RIGHTS RESERVEDd.
+        © 2026 - 2027 SANFLIX. ALL RIGHTS RESERVED.
       </footer>
     </main>
   );
