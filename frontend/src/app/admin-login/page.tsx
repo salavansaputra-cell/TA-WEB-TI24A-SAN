@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
@@ -13,7 +13,7 @@ type LoginResponse = {
     email: string;
     role: string;
   };
-  accessToken: string;
+  access_token: string;
 };
 
 type AdminCheckResponse = {
@@ -48,14 +48,14 @@ export default function AdminLoginPage() {
         }),
       });
 
-      if (!result.accessToken) {
+      if (!result.access_token) {
         throw new Error("Token login tidak ditemukan.");
       }
 
-      saveAuthToken(result.accessToken);
+      saveAuthToken(result.access_token);
 
       try {
-        const admin = await apiFetch<AdminCheckResponse>("/auth/admin-check");
+        const admin = await apiFetch<AdminCheckResponse>("/auth/admin-test");
 
         if (admin.user.role !== "ADMIN") {
           throw new Error("Akun ini tidak memiliki akses administrator.");
@@ -171,3 +171,4 @@ export default function AdminLoginPage() {
     </main>
   );
 }
+

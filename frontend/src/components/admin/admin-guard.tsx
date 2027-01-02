@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
@@ -29,7 +29,7 @@ export function AdminGuard({ children }: { children: ReactNode }) {
       }
 
       try {
-        const result = await apiFetch<AdminCheckResponse>("/auth/admin-check");
+        const result = await apiFetch<AdminCheckResponse>("/auth/admin-test");
 
         if (result.user.role !== "ADMIN") {
           throw new Error("Akun ini bukan administrator.");
@@ -69,3 +69,4 @@ export function AdminGuard({ children }: { children: ReactNode }) {
 
   return <>{children}</>;
 }
+

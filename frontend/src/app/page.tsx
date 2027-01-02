@@ -22,7 +22,7 @@ export default function Home() {
           <div className="sanflix-menu">
             <Link href="/" className="active">Beranda</Link>
             <Link href="/movies">Film</Link>
-            <Link href="/movies">Jadwal</Link>
+            <Link href="/showtimes">Jadwal</Link>
             <Link href="/">Tentang Kami</Link>
           </div>
 
@@ -64,7 +64,7 @@ export default function Home() {
               JELAJAHI FILM <span>→</span>
             </Link>
 
-            <Link href="/movies" className="secondary-button">
+            <Link href="/showtimes" className="secondary-button">
               LIHAT JADWAL
             </Link>
           </div>
@@ -110,3 +110,4 @@ export default function Home() {
     </main>
   );
 }
+
